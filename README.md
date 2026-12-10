@@ -1,5 +1,9 @@
 # ManualGraph
 
+[Hackathon entry](https://devpost.com/software/manualgraph) · [90-second demo](https://youtu.be/goFPL_YUA4o)
+
+Submitted to the Relate by Neo4j Hackathon on 10 December 2026. The demo is a captioned screenshot presentation of the tested native application.
+
 An offline explorer for connected, traceable equipment knowledge. Search a symptom, inspect its possible cause and check, follow shared concepts across equipment, and open the exact supporting section.
 
 Version 0.2 was developed on 10 December 2026 for the Relate by Neo4j Hackathon. This repository contains **24 original synthetic cases across six fictional civilian devices**. It does not contain real manufacturer instructions, employer data, customer documents, or confidential material.

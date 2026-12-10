@@ -1,5 +1,9 @@
 # ManualGraph — Offline Equipment Intelligence
 
+Submitted entry: https://devpost.com/software/manualgraph
+
+Published 90-second captioned demo: https://youtu.be/goFPL_YUA4o
+
 ## Inspiration
 
 A manual describes one device. Troubleshooting often begins with a symptom and a need to understand which component, possible cause and instruction actually belong together. We wanted to make that chain inspectable without a cloud service or an answer invented by a language model.
@@ -20,7 +24,7 @@ Native Cypher, transaction rollback, persistence after close/reopen, live query 
 
 ## Challenges
 
-The earlier prototype's environment could not install the native SDK. This Windows rebuild installs and exercises the actual Relate engine. A second challenge is graph provenance: sharing symptom nodes must not combine unrelated causes and checks. Case-specific paths solve this while shared Concept nodes retain cross-device discovery.
+Native connection ownership and asynchronous UI updates require explicit coordination to avoid concurrency errors and stale evidence. Graph provenance is another challenge: sharing symptom nodes must not combine unrelated causes and checks. Case-specific paths solve this while shared Concept nodes retain cross-device discovery.
 
 ## What is next
 
@@ -41,4 +45,4 @@ ChatGPT and desktop Codex assisted in design, implementation, synthetic data aut
 | 1:30–1:45 | Search poor pickup, then quantum banana. Show alias retrieval and honest no-results behavior. |
 | 1:45–2:00 | Show test report and persistence check. “Relate is embedded, persistent and queried live; no cloud API or database server.” |
 
-This is a script, not a recorded video. The entrant must produce and review the actual demo before submission.
+This optional script remains a guide for a live walkthrough. The submitted demo is the original 90-second captioned screenshot presentation linked above, not a continuous screen recording.

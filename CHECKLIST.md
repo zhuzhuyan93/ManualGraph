@@ -7,10 +7,16 @@ Official [rules](https://relate.devpost.com/rules), checked 10 December 2026, st
 - [x] Include setup instructions, AI disclosure and dependency notices.
 - [x] Execute native tests and save reproducible evidence.
 - [x] Entrant confirmed age, residence, restricted-party rules and eligibility, including government-agency employee/agent/representative and family/household exclusions. Final eligibility remains subject to organizer verification.
-- [ ] Entrant reviews final code, license and English description.
-- [ ] Record an original demo of up to two minutes or provide a working demo accessible to judges.
+- [x] Final code, license, English description and AI disclosure included in the public entry.
+- [x] Publish an original 90-second captioned presentation of the tested application.
 - [x] Entrant explicitly authorized publishing the project and submitting the entry.
-- [ ] Publish the tested code, demo and sample store with required `relate` topic (recommended additional topic `relate-neo4j-hackathon`). Keep it public through judging/announcement.
-- [ ] Register/submit on Devpost before the official deadline.
+- [x] Publish tested code, demo link and sample store; both `relate` and `relate-neo4j-hackathon` topics are saved. Keep the repository public through judging/announcement.
+- [x] Register and submit on Devpost before the official deadline.
 
-Public repository: https://github.com/zhuzhuyan93/ManualGraph . Submission is not complete until Devpost displays confirmation. No message has been sent to the organizer.
+Devpost displayed **Project submitted!** on 10 December 2026 (Asia/Shanghai).
+
+- Entry: https://devpost.com/software/manualgraph
+- Public repository: https://github.com/zhuzhuyan93/ManualGraph
+- Published video: https://youtu.be/goFPL_YUA4o
+
+Submission is confirmed; organizer eligibility review and judging are separate. No direct message has been sent to the organizer.
