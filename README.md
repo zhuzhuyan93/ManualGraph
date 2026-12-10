@@ -99,4 +99,3 @@ This is a reproducible demonstration, **not a held-out evaluation**. Queries del
 ## License and AI disclosure
 
 Original code and synthetic data are MIT-licensed; see `LICENSE`. Relate is a separate Apache-2.0 dependency; see `THIRD_PARTY.md`. ChatGPT and desktop Codex assisted with design, code, synthetic data, testing and documentation; a UI implementation subagent and review subagents were used. The entrant remains responsible for review, originality, licensing and submission eligibility. No private source code or third-party manual text was supplied to build this version.
-

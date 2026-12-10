@@ -1,0 +1,22 @@
+{
+  "note": "Author-designed synthetic demonstration set; not a held-out benchmark. Alias queries intentionally exercise the dataset's supplied aliases.",
+  "queries": [
+    {"query":"weak airflow","equipment":"AP-01","relevant":["S01","S02"]},
+    {"query":"weak airflow","equipment":"","relevant":["S01","S02","S09","S14"]},
+    {"query":"poor pickup","equipment":"RV-02","relevant":["S06","S08"]},
+    {"query":"not charging","equipment":"","relevant":["S05"]},
+    {"query":"shaking","equipment":"AP-01","relevant":["S03"]},
+    {"query":"dead","equipment":"DF-03","relevant":["S11"]},
+    {"query":"tank warning","equipment":"DH-04","relevant":["S13"]},
+    {"query":"out of focus","equipment":"PJ-06","relevant":["S22"]},
+    {"query":"blank screen","equipment":"PJ-06","relevant":["S24"]},
+    {"query":"water overflow","equipment":"CM-05","relevant":["S20"]},
+    {"query":"humidity setpoint","equipment":"DH-04","relevant":["S15"]},
+    {"query":"timer","equipment":"CM-05","relevant":["S18"]},
+    {"query":"air intake","equipment":"AP-01","relevant":["S02"]},
+    {"query":"image shakes","equipment":"PJ-06","relevant":["S23"]},
+    {"query":"quantum banana","equipment":"","relevant":[]},
+    {"query":"chargeback","equipment":"","relevant":[]}
+  ],
+  "related_task": {"seed":"S01","concept":"Airflow restriction","relevant":["S02","S06","S08","S09","S14","S21"]}
+}

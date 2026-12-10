@@ -1,0 +1,20 @@
+COMMAND: <workspace>\work\.venv\Scripts\python.exe evaluate.py
+EXIT: 0
+{
+  "lexical_baseline": {
+    "precision": 0.3571,
+    "recall": 0.3571,
+    "reciprocal_rank": 0.3571,
+    "negative_queries_correct": 2,
+    "mean_elapsed_ms": 1.5
+  },
+  "aliases_and_graph": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "reciprocal_rank": 1.0,
+    "negative_queries_correct": 2,
+    "mean_elapsed_ms": 1.83
+  }
+}
+Shared concept task: {"seed": "S01", "concept": "Airflow restriction", "relevant": ["S02", "S06", "S08", "S09", "S14", "S21"], "same_symptom_baseline": {"ids": ["S02", "S09", "S14"], "precision": 1.0, "recall": 0.5, "reciprocal_rank": 1.0}, "concept_traversal": {"ids": ["S02", "S06", "S08", "S09", "S14", "S21"], "precision": 1.0, "recall": 1.0, "reciprocal_rank": 1.0}, "caveat": "Concept relevance is authored in the synthetic data. Related cases are not recommendations or confirmed diagnoses."}
+Saved: <workspace>\outputs\ManualGraph\reports\evaluation.json

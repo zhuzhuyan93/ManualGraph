@@ -1,0 +1,486 @@
+{
+  "schema_version": 2,
+  "synthetic": true,
+  "cases": [
+    {
+      "id": "S01",
+      "equipment_id": "AP-01",
+      "equipment": "Air purifier AP-01",
+      "component": "Filter",
+      "symptom": "Weak airflow",
+      "cause": "Blocked filter",
+      "check": "Disconnect power, then visually inspect the user-removable filter. Replace it only as directed by the fictional manual.",
+      "aliases": "low flow weak air poor airflow clogged filter",
+      "concepts": [
+        {
+          "id": "airflow",
+          "name": "Airflow restriction"
+        }
+      ],
+      "section_id": "S01",
+      "section_title": "S01 · Weak airflow",
+      "manual": "Air purifier AP-01 / Synthetic training manual v2",
+      "evidence": "Weak airflow may be associated with blocked filter in the fictional Air purifier AP-01. Disconnect power, then visually inspect the user-removable filter. Replace it only as directed by the fictional manual. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S02",
+      "equipment_id": "AP-01",
+      "equipment": "Air purifier AP-01",
+      "component": "Air inlet",
+      "symptom": "Weak airflow",
+      "cause": "Obstructed inlet",
+      "check": "Switch off and clear objects around the external inlet without opening the housing.",
+      "aliases": "low flow blocked vent air intake",
+      "concepts": [
+        {
+          "id": "airflow",
+          "name": "Airflow restriction"
+        }
+      ],
+      "section_id": "S02",
+      "section_title": "S02 · Weak airflow",
+      "manual": "Air purifier AP-01 / Synthetic training manual v2",
+      "evidence": "Weak airflow may be associated with obstructed inlet in the fictional Air purifier AP-01. Switch off and clear objects around the external inlet without opening the housing. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S03",
+      "equipment_id": "AP-01",
+      "equipment": "Air purifier AP-01",
+      "component": "Base",
+      "symptom": "Unusual vibration",
+      "cause": "Uneven surface",
+      "check": "Switch off and place the appliance on a stable, level surface.",
+      "aliases": "shaking rattling wobble noisy",
+      "concepts": [
+        {
+          "id": "stability",
+          "name": "Stable support"
+        }
+      ],
+      "section_id": "S03",
+      "section_title": "S03 · Unusual vibration",
+      "manual": "Air purifier AP-01 / Synthetic training manual v2",
+      "evidence": "Unusual vibration may be associated with uneven surface in the fictional Air purifier AP-01. Switch off and place the appliance on a stable, level surface. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S04",
+      "equipment_id": "AP-01",
+      "equipment": "Air purifier AP-01",
+      "component": "Power connection",
+      "symptom": "Will not start",
+      "cause": "Loose external plug",
+      "check": "Switch off and visually check that the external plug is seated in a suitable intact outlet. Do not open the housing.",
+      "aliases": "no power dead does not turn on",
+      "concepts": [
+        {
+          "id": "power",
+          "name": "External power connection"
+        }
+      ],
+      "section_id": "S04",
+      "section_title": "S04 · Will not start",
+      "manual": "Air purifier AP-01 / Synthetic training manual v2",
+      "evidence": "Will not start may be associated with loose external plug in the fictional Air purifier AP-01. Switch off and visually check that the external plug is seated in a suitable intact outlet. Do not open the housing. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S05",
+      "equipment_id": "RV-02",
+      "equipment": "Robot vacuum RV-02",
+      "component": "Charging dock",
+      "symptom": "Not charging",
+      "cause": "Dock obstruction",
+      "check": "Switch off the robot and inspect the dry external dock area for loose obstacles.",
+      "aliases": "battery charge dock not charging",
+      "concepts": [
+        {
+          "id": "charging",
+          "name": "Charging contact area"
+        }
+      ],
+      "section_id": "S05",
+      "section_title": "S05 · Not charging",
+      "manual": "Robot vacuum RV-02 / Synthetic training manual v2",
+      "evidence": "Not charging may be associated with dock obstruction in the fictional Robot vacuum RV-02. Switch off the robot and inspect the dry external dock area for loose obstacles. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S06",
+      "equipment_id": "RV-02",
+      "equipment": "Robot vacuum RV-02",
+      "component": "Dust bin",
+      "symptom": "Weak suction",
+      "cause": "Full dust bin",
+      "check": "Switch off and empty the user-removable dust bin according to its markings.",
+      "aliases": "poor pickup low suction not picking up dust",
+      "concepts": [
+        {
+          "id": "airflow",
+          "name": "Airflow restriction"
+        }
+      ],
+      "section_id": "S06",
+      "section_title": "S06 · Weak suction",
+      "manual": "Robot vacuum RV-02 / Synthetic training manual v2",
+      "evidence": "Weak suction may be associated with full dust bin in the fictional Robot vacuum RV-02. Switch off and empty the user-removable dust bin according to its markings. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S07",
+      "equipment_id": "RV-02",
+      "equipment": "Robot vacuum RV-02",
+      "component": "Brush roller",
+      "symptom": "Brush stops",
+      "cause": "Visible brush obstruction",
+      "check": "Switch off and inspect only the accessible brush cover for loose debris; do not force a jammed mechanism.",
+      "aliases": "roller stuck brush jam debris",
+      "concepts": [
+        {
+          "id": "obstruction",
+          "name": "Accessible obstruction"
+        }
+      ],
+      "section_id": "S07",
+      "section_title": "S07 · Brush stops",
+      "manual": "Robot vacuum RV-02 / Synthetic training manual v2",
+      "evidence": "Brush stops may be associated with visible brush obstruction in the fictional Robot vacuum RV-02. Switch off and inspect only the accessible brush cover for loose debris; do not force a jammed mechanism. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S08",
+      "equipment_id": "RV-02",
+      "equipment": "Robot vacuum RV-02",
+      "component": "Filter",
+      "symptom": "Weak suction",
+      "cause": "Blocked filter",
+      "check": "Switch off and inspect the removable dry filter. Do not wash parts unless their instructions permit it.",
+      "aliases": "clogged filter poor pickup suction loss",
+      "concepts": [
+        {
+          "id": "airflow",
+          "name": "Airflow restriction"
+        }
+      ],
+      "section_id": "S08",
+      "section_title": "S08 · Weak suction",
+      "manual": "Robot vacuum RV-02 / Synthetic training manual v2",
+      "evidence": "Weak suction may be associated with blocked filter in the fictional Robot vacuum RV-02. Switch off and inspect the removable dry filter. Do not wash parts unless their instructions permit it. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S09",
+      "equipment_id": "DF-03",
+      "equipment": "Desktop fan DF-03",
+      "component": "Air grille",
+      "symptom": "Weak airflow",
+      "cause": "External obstruction",
+      "check": "Unplug and visually inspect the external grille. Keep fingers and tools out of the grille.",
+      "aliases": "weak breeze low air blocked grille",
+      "concepts": [
+        {
+          "id": "airflow",
+          "name": "Airflow restriction"
+        }
+      ],
+      "section_id": "S09",
+      "section_title": "S09 · Weak airflow",
+      "manual": "Desktop fan DF-03 / Synthetic training manual v2",
+      "evidence": "Weak airflow may be associated with external obstruction in the fictional Desktop fan DF-03. Unplug and visually inspect the external grille. Keep fingers and tools out of the grille. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S10",
+      "equipment_id": "DF-03",
+      "equipment": "Desktop fan DF-03",
+      "component": "Base",
+      "symptom": "Unusual vibration",
+      "cause": "Uneven surface",
+      "check": "Switch off and set the fan on a stable, level surface before using it again.",
+      "aliases": "wobble shaking rattling",
+      "concepts": [
+        {
+          "id": "stability",
+          "name": "Stable support"
+        }
+      ],
+      "section_id": "S10",
+      "section_title": "S10 · Unusual vibration",
+      "manual": "Desktop fan DF-03 / Synthetic training manual v2",
+      "evidence": "Unusual vibration may be associated with uneven surface in the fictional Desktop fan DF-03. Switch off and set the fan on a stable, level surface before using it again. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S11",
+      "equipment_id": "DF-03",
+      "equipment": "Desktop fan DF-03",
+      "component": "Power connection",
+      "symptom": "Will not start",
+      "cause": "Loose external plug",
+      "check": "Switch off and visually check the intact external power connection without disassembly.",
+      "aliases": "dead no power will not turn on",
+      "concepts": [
+        {
+          "id": "power",
+          "name": "External power connection"
+        }
+      ],
+      "section_id": "S11",
+      "section_title": "S11 · Will not start",
+      "manual": "Desktop fan DF-03 / Synthetic training manual v2",
+      "evidence": "Will not start may be associated with loose external plug in the fictional Desktop fan DF-03. Switch off and visually check the intact external power connection without disassembly. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S12",
+      "equipment_id": "DF-03",
+      "equipment": "Desktop fan DF-03",
+      "component": "Controls",
+      "symptom": "Timer stops operation",
+      "cause": "Timer selected",
+      "check": "Check the timer setting on the external control panel and select the intended operating mode.",
+      "aliases": "shuts off auto off timer",
+      "concepts": [
+        {
+          "id": "settings",
+          "name": "Operating settings"
+        }
+      ],
+      "section_id": "S12",
+      "section_title": "S12 · Timer stops operation",
+      "manual": "Desktop fan DF-03 / Synthetic training manual v2",
+      "evidence": "Timer stops operation may be associated with timer selected in the fictional Desktop fan DF-03. Check the timer setting on the external control panel and select the intended operating mode. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S13",
+      "equipment_id": "DH-04",
+      "equipment": "Dehumidifier DH-04",
+      "component": "Water tank",
+      "symptom": "Tank warning remains on",
+      "cause": "Tank not seated",
+      "check": "Switch off, empty the removable tank, and replace it using the alignment marks.",
+      "aliases": "bucket full light tank indicator",
+      "concepts": [
+        {
+          "id": "reservoir",
+          "name": "Reservoir seating"
+        }
+      ],
+      "section_id": "S13",
+      "section_title": "S13 · Tank warning remains on",
+      "manual": "Dehumidifier DH-04 / Synthetic training manual v2",
+      "evidence": "Tank warning remains on may be associated with tank not seated in the fictional Dehumidifier DH-04. Switch off, empty the removable tank, and replace it using the alignment marks. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S14",
+      "equipment_id": "DH-04",
+      "equipment": "Dehumidifier DH-04",
+      "component": "Filter",
+      "symptom": "Weak airflow",
+      "cause": "Blocked filter",
+      "check": "Disconnect power and inspect the user-removable filter without opening the refrigerant housing.",
+      "aliases": "low flow poor airflow dirty filter",
+      "concepts": [
+        {
+          "id": "airflow",
+          "name": "Airflow restriction"
+        }
+      ],
+      "section_id": "S14",
+      "section_title": "S14 · Weak airflow",
+      "manual": "Dehumidifier DH-04 / Synthetic training manual v2",
+      "evidence": "Weak airflow may be associated with blocked filter in the fictional Dehumidifier DH-04. Disconnect power and inspect the user-removable filter without opening the refrigerant housing. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S15",
+      "equipment_id": "DH-04",
+      "equipment": "Dehumidifier DH-04",
+      "component": "Controls",
+      "symptom": "Stops before room is dry",
+      "cause": "Humidity target reached",
+      "check": "Compare the displayed target with the intended humidity setting on the control panel.",
+      "aliases": "auto stop humidity setpoint",
+      "concepts": [
+        {
+          "id": "settings",
+          "name": "Operating settings"
+        }
+      ],
+      "section_id": "S15",
+      "section_title": "S15 · Stops before room is dry",
+      "manual": "Dehumidifier DH-04 / Synthetic training manual v2",
+      "evidence": "Stops before room is dry may be associated with humidity target reached in the fictional Dehumidifier DH-04. Compare the displayed target with the intended humidity setting on the control panel. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S16",
+      "equipment_id": "DH-04",
+      "equipment": "Dehumidifier DH-04",
+      "component": "Base",
+      "symptom": "Unusual vibration",
+      "cause": "Uneven surface",
+      "check": "Switch off and place the unit upright on a stable level surface.",
+      "aliases": "rattle shaking noisy",
+      "concepts": [
+        {
+          "id": "stability",
+          "name": "Stable support"
+        }
+      ],
+      "section_id": "S16",
+      "section_title": "S16 · Unusual vibration",
+      "manual": "Dehumidifier DH-04 / Synthetic training manual v2",
+      "evidence": "Unusual vibration may be associated with uneven surface in the fictional Dehumidifier DH-04. Switch off and place the unit upright on a stable level surface. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S17",
+      "equipment_id": "CM-05",
+      "equipment": "Coffee maker CM-05",
+      "component": "Water reservoir",
+      "symptom": "Water warning remains on",
+      "cause": "Reservoir not seated",
+      "check": "Switch off, allow the machine to cool, and seat the user-removable reservoir using its alignment marks.",
+      "aliases": "water tank warning indicator",
+      "concepts": [
+        {
+          "id": "reservoir",
+          "name": "Reservoir seating"
+        }
+      ],
+      "section_id": "S17",
+      "section_title": "S17 · Water warning remains on",
+      "manual": "Coffee maker CM-05 / Synthetic training manual v2",
+      "evidence": "Water warning remains on may be associated with reservoir not seated in the fictional Coffee maker CM-05. Switch off, allow the machine to cool, and seat the user-removable reservoir using its alignment marks. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S18",
+      "equipment_id": "CM-05",
+      "equipment": "Coffee maker CM-05",
+      "component": "Controls",
+      "symptom": "Brew does not start",
+      "cause": "Delayed start selected",
+      "check": "Inspect the external timer display and choose the intended start setting.",
+      "aliases": "timer delay brew schedule",
+      "concepts": [
+        {
+          "id": "settings",
+          "name": "Operating settings"
+        }
+      ],
+      "section_id": "S18",
+      "section_title": "S18 · Brew does not start",
+      "manual": "Coffee maker CM-05 / Synthetic training manual v2",
+      "evidence": "Brew does not start may be associated with delayed start selected in the fictional Coffee maker CM-05. Inspect the external timer display and choose the intended start setting. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S19",
+      "equipment_id": "CM-05",
+      "equipment": "Coffee maker CM-05",
+      "component": "Power connection",
+      "symptom": "Will not start",
+      "cause": "Loose external plug",
+      "check": "With the appliance switched off and cool, visually inspect the external connection. Do not open electrical parts.",
+      "aliases": "dead no power not turning on",
+      "concepts": [
+        {
+          "id": "power",
+          "name": "External power connection"
+        }
+      ],
+      "section_id": "S19",
+      "section_title": "S19 · Will not start",
+      "manual": "Coffee maker CM-05 / Synthetic training manual v2",
+      "evidence": "Will not start may be associated with loose external plug in the fictional Coffee maker CM-05. With the appliance switched off and cool, visually inspect the external connection. Do not open electrical parts. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S20",
+      "equipment_id": "CM-05",
+      "equipment": "Coffee maker CM-05",
+      "component": "Drip tray",
+      "symptom": "Water on counter",
+      "cause": "Full drip tray",
+      "check": "Switch off, allow the machine to cool, and empty the removable drip tray.",
+      "aliases": "leak puddle water overflow",
+      "concepts": [
+        {
+          "id": "collection",
+          "name": "Liquid collection"
+        }
+      ],
+      "section_id": "S20",
+      "section_title": "S20 · Water on counter",
+      "manual": "Coffee maker CM-05 / Synthetic training manual v2",
+      "evidence": "Water on counter may be associated with full drip tray in the fictional Coffee maker CM-05. Switch off, allow the machine to cool, and empty the removable drip tray. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S21",
+      "equipment_id": "PJ-06",
+      "equipment": "Portable projector PJ-06",
+      "component": "Air inlet",
+      "symptom": "Temperature warning",
+      "cause": "Blocked ventilation",
+      "check": "Switch off, let the projector cool, and clear objects from its external ventilation openings.",
+      "aliases": "overheating hot warning cooling blocked vent",
+      "concepts": [
+        {
+          "id": "airflow",
+          "name": "Airflow restriction"
+        }
+      ],
+      "section_id": "S21",
+      "section_title": "S21 · Temperature warning",
+      "manual": "Portable projector PJ-06 / Synthetic training manual v2",
+      "evidence": "Temperature warning may be associated with blocked ventilation in the fictional Portable projector PJ-06. Switch off, let the projector cool, and clear objects from its external ventilation openings. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S22",
+      "equipment_id": "PJ-06",
+      "equipment": "Portable projector PJ-06",
+      "component": "Lens",
+      "symptom": "Blurry image",
+      "cause": "Focus setting",
+      "check": "Adjust the external focus control while displaying a still test image.",
+      "aliases": "fuzzy image out of focus blur",
+      "concepts": [
+        {
+          "id": "focus",
+          "name": "Optical focus"
+        }
+      ],
+      "section_id": "S22",
+      "section_title": "S22 · Blurry image",
+      "manual": "Portable projector PJ-06 / Synthetic training manual v2",
+      "evidence": "Blurry image may be associated with focus setting in the fictional Portable projector PJ-06. Adjust the external focus control while displaying a still test image. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S23",
+      "equipment_id": "PJ-06",
+      "equipment": "Portable projector PJ-06",
+      "component": "Base",
+      "symptom": "Image shakes",
+      "cause": "Unstable support",
+      "check": "Switch off and place the projector on a stable surface.",
+      "aliases": "wobble shaking picture vibration",
+      "concepts": [
+        {
+          "id": "stability",
+          "name": "Stable support"
+        }
+      ],
+      "section_id": "S23",
+      "section_title": "S23 · Image shakes",
+      "manual": "Portable projector PJ-06 / Synthetic training manual v2",
+      "evidence": "Image shakes may be associated with unstable support in the fictional Portable projector PJ-06. Switch off and place the projector on a stable surface. This is a synthetic training example, not manufacturer guidance."
+    },
+    {
+      "id": "S24",
+      "equipment_id": "PJ-06",
+      "equipment": "Portable projector PJ-06",
+      "component": "Input selector",
+      "symptom": "No image",
+      "cause": "Wrong input selected",
+      "check": "Check the selected input and the external signal cable connection without opening the housing.",
+      "aliases": "blank screen no signal source input",
+      "concepts": [
+        {
+          "id": "settings",
+          "name": "Operating settings"
+        }
+      ],
+      "section_id": "S24",
+      "section_title": "S24 · No image",
+      "manual": "Portable projector PJ-06 / Synthetic training manual v2",
+      "evidence": "No image may be associated with wrong input selected in the fictional Portable projector PJ-06. Check the selected input and the external signal cable connection without opening the housing. This is a synthetic training example, not manufacturer guidance."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "name": "native health, initial search and real graph rendered",
+      "status": "passed"
+    },
+    {
+      "name": "equipment filter preserves two AP-01 cases",
+      "status": "passed"
+    },
+    {
+      "name": "source toggle displays exact native evidence",
+      "status": "passed"
+    },
+    {
+      "name": "rapid source collapse/reopen ignores superseded aborts",
+      "status": "passed"
+    },
+    {
+      "name": "graph zoom, reset, keyboard pan and node inspection",
+      "status": "passed"
+    },
+    {
+      "name": "related case keeps robot-vacuum cause and exact source",
+      "status": "passed"
+    },
+    {
+      "name": "full graph contains every native application node",
+      "status": "passed"
+    },
+    {
+      "name": "alias search through actual backend",
+      "status": "passed"
+    },
+    {
+      "name": "empty search clears stale evidence selection",
+      "status": "passed"
+    },
+    {
+      "name": "untrusted query is rendered as text",
+      "status": "passed"
+    },
+    {
+      "name": "no runtime errors or external requests during normal flows",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP error message and retry recover",
+      "status": "passed"
+    },
+    {
+      "name": "new Enter search supersedes a pending equipment query",
+      "status": "passed"
+    },
+    {
+      "name": "graph loading and failure remove stale keyboard nodes; retry recovers",
+      "status": "passed"
+    },
+    {
+      "name": "390px layout: no horizontal overflow; case scroll and source work",
+      "status": "passed"
+    }
+  ],
+  "external_requests": [],
+  "page_errors": [],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "browser": "158.0.4370.61",
+  "channel": "msedge",
+  "expected_console_errors": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18271e">
+  <title>ManualGraph — follow the evidence</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%2318271e'/%3E%3Cpath d='M11 12L29 20L11 29M11 12V29' fill='none' stroke='%23d5dfbc' stroke-width='2'/%3E%3Cg fill='%23d5dfbc'%3E%3Ccircle cx='11' cy='12' r='3'/%3E%3Ccircle cx='29' cy='20' r='3'/%3E%3Ccircle cx='11' cy='29' r='3'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#search-input">Skip to search</a>
+  <header class="app-header">
+    <a class="brand" href="/" aria-label="ManualGraph home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 7 25 16 7 25V7"/><circle cx="7" cy="7" r="3"/><circle cx="25" cy="16" r="3"/><circle cx="7" cy="25" r="3"/></svg>
+      <span>Manual<span class="brand-light">Graph</span></span>
+    </a>
+    <span class="header-description">Follow the evidence.</span>
+    <div class="engine-wrap">
+      <span id="engine-status" class="engine-status is-pending" role="status"><span class="status-dot"></span><span id="engine-label">Connecting to engine</span></span>
+      <button id="health-retry" class="header-retry" type="button" hidden>Retry connection</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="search-region" aria-labelledby="page-title">
+      <div class="search-heading"><div><h1 id="page-title">From symptom to source.</h1><p>Explore a manual-backed check and the concepts connecting it.</p></div><p class="dataset-summary" id="dataset-summary">Loading local collection</p></div>
+      <form id="search-form" role="search">
+        <div class="search-field"><label for="search-input">Describe a symptom</label><div class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search-input" name="q" type="search" value="weak airflow" placeholder="Try weak airflow" autocomplete="off" maxlength="200" required><button id="search-button" class="primary-button" type="submit">Search<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button></div></div>
+        <div class="equipment-field"><label for="equipment-filter">Equipment</label><select id="equipment-filter" name="equipment" disabled><option value="">All equipment</option></select></div>
+      </form>
+      <div class="search-foot"><p>Try <button class="text-button example-query" data-query="weak airflow" type="button">weak airflow</button>, <button class="text-button example-query" data-query="poor pickup" type="button">poor pickup</button> or <button class="text-button example-query" data-query="not charging" type="button">not charging</button></p><p id="equipment-error" class="inline-error" hidden></p><span class="synthetic-label">Synthetic demonstration data</span></div>
+    </section>
+
+    <div class="workspace" id="workspace">
+      <aside class="results-pane" aria-labelledby="results-title">
+        <div class="pane-heading"><h2 id="results-title">Matches <span id="result-count" class="count"></span></h2><span id="search-time" class="timing"></span></div>
+        <p id="search-summary" class="pane-description" role="status" aria-live="polite">Searching the local graph…</p>
+        <div id="results" class="result-list" aria-busy="true"></div>
+        <section id="related-section" class="related-section" hidden aria-labelledby="related-title"><h3 id="related-title">Connected through concepts</h3><p>Shared concepts for exploration. These are separate cases, not additional diagnoses.</p><div id="related-results" class="result-list"></div></section>
+      </aside>
+
+      <section class="detail-pane" aria-labelledby="detail-title">
+        <div class="pane-heading"><h2 id="detail-title">Case details</h2><span id="selected-case-id" class="case-id"></span></div>
+        <div id="case-detail" class="case-detail"><div class="placeholder-state"><span class="placeholder-line"></span><span class="placeholder-line short"></span><p>Finding supported cases…</p></div></div>
+      </section>
+
+      <section class="graph-pane" aria-labelledby="graph-title">
+        <div class="pane-heading"><h2 id="graph-title">Knowledge graph</h2><button id="graph-scope" class="text-button" type="button" disabled>View full graph</button></div>
+        <p class="pane-description" id="graph-description">Actual connections in the local database.</p>
+        <div class="graph-stage" id="graph-stage">
+          <svg id="knowledge-graph" class="knowledge-graph" viewBox="0 0 680 560" tabindex="0" role="group" aria-label="Knowledge graph. Tab to focus nodes; Enter to inspect. Use plus and minus to zoom, arrow keys to pan, and Home to reset." aria-describedby="graph-help"><g id="graph-transform"><g id="graph-edges"></g><g id="graph-nodes"></g></g></svg>
+          <div id="graph-state" class="graph-state" role="status">Loading connections…</div>
+          <div class="graph-controls" aria-label="Graph controls"><button id="zoom-in" class="icon-button" type="button" aria-label="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button><button id="zoom-out" class="icon-button" type="button" aria-label="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><button id="graph-reset" class="icon-button" type="button" aria-label="Reset graph view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg></button><span id="zoom-level" class="zoom-level">100%</span></div>
+        </div>
+        <div class="graph-legend" aria-label="Node types"><span><i class="legend-dot case"></i>Case</span><span><i class="legend-dot concept"></i>Concept</span><span><i class="legend-dot source"></i>Source</span><span><i class="legend-dot other"></i>Detail</span></div>
+        <div id="node-inspector" class="node-inspector" aria-live="polite"><p>Select a node to inspect its connections.</p></div>
+        <p id="graph-help" class="graph-help">Drag to pan · Scroll to zoom · Tab + Enter to inspect</p>
+      </section>
+    </div>
+  </main>
+  <footer class="app-footer"><p>Built for exploration. Every check stays attached to its own source.</p><p>Fictional equipment and synthetic manuals · Not service instructions</p></footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+COMMAND: <workspace>\work\.venv\Scripts\python.exe tests/browser_check.py --channel msedge
+EXIT: 0
+PASS native health, initial search and real graph rendered
+PASS equipment filter preserves two AP-01 cases
+PASS source toggle displays exact native evidence
+PASS rapid source collapse/reopen ignores superseded aborts
+PASS graph zoom, reset, keyboard pan and node inspection
+PASS related case keeps robot-vacuum cause and exact source
+PASS full graph contains every native application node
+PASS alias search through actual backend
+PASS empty search clears stale evidence selection
+PASS untrusted query is rendered as text
+PASS no runtime errors or external requests during normal flows
+PASS HTTP error message and retry recover
+PASS new Enter search supersedes a pending equipment query
+PASS graph loading and failure remove stale keyboard nodes; retry recovers
+PASS 390px layout: no horizontal overflow; case scroll and source work
+15 browser checks passed
