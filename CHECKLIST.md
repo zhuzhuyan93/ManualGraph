@@ -17,6 +17,6 @@ Devpost displayed **Project submitted!** on 10 December 2026 (Asia/Shanghai).
 
 - Entry: https://devpost.com/software/manualgraph
 - Public repository: https://github.com/zhuzhuyan93/ManualGraph
-- Published video: https://youtu.be/goFPL_YUA4o
+- Published video: https://youtu.be/XditxOqfJtc
 
 Submission is confirmed; organizer eligibility review and judging are separate. No direct message has been sent to the organizer.

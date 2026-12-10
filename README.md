@@ -1,8 +1,8 @@
 # ManualGraph
 
-[Hackathon entry](https://devpost.com/software/manualgraph) · [90-second demo](https://youtu.be/goFPL_YUA4o)
+[Hackathon entry](https://devpost.com/software/manualgraph) · [90-second demo](https://youtu.be/XditxOqfJtc)
 
-Submitted to the Relate by Neo4j Hackathon on 10 December 2026. The demo is a captioned screenshot presentation of the tested native application.
+Submitted to the Relate by Neo4j Hackathon on 10 December 2026. The demo is a narrated screenshot presentation of the tested native application.
 
 An offline explorer for connected, traceable equipment knowledge. Search a symptom, inspect its possible cause and check, follow shared concepts across equipment, and open the exact supporting section.
 

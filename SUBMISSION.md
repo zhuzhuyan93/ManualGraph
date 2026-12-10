@@ -2,7 +2,7 @@
 
 Submitted entry: https://devpost.com/software/manualgraph
 
-Published 90-second captioned demo: https://youtu.be/goFPL_YUA4o
+Published 90-second narrated demo: https://youtu.be/XditxOqfJtc
 
 ## Inspiration
 
@@ -45,4 +45,4 @@ ChatGPT and desktop Codex assisted in design, implementation, synthetic data aut
 | 1:30–1:45 | Search poor pickup, then quantum banana. Show alias retrieval and honest no-results behavior. |
 | 1:45–2:00 | Show test report and persistence check. “Relate is embedded, persistent and queried live; no cloud API or database server.” |
 
-This optional script remains a guide for a live walkthrough. The submitted demo is the original 90-second captioned screenshot presentation linked above, not a continuous screen recording.
+This optional script remains a guide for a live walkthrough. The submitted demo is the original 90-second narrated screenshot presentation linked above, not a continuous screen recording.
