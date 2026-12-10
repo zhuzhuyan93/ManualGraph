@@ -2,7 +2,7 @@
 
 Trace a troubleshooting check to the right board and the exact source that supports it.
 
-[Try the browser demo](https://zhuzhuyan93.github.io/ManualGraph/?collection=arduino) · [Hackathon entry](https://devpost.com/software/manualgraph) · [Verification report](reports/TEST_REPORT.md)
+[Try the browser demo](https://zhuzhuyan93.github.io/ManualGraph/?collection=arduino) · [94-second narrated demo](https://youtu.be/Lj-kXh9YnX8) · [Hackathon entry](https://devpost.com/software/manualgraph) · [Verification report](reports/TEST_REPORT.md)
 
 ManualGraph is a local documentation workbench for makers and technical support teams. It runs real Relate queries in your browser or in a Python application with a persistent single-file database. No account, LLM or API key is required.
 
@@ -52,7 +52,7 @@ Ready-to-inspect stores are included at **`sample-store/arduino-official.rl`** a
 python app.py --data examples/arduino-official/arduino-official.json --db sample-store/arduino-official.rl
 ```
 
-The synthetic store uses `--data manuals.json --db sample-store/manualgraph.rl`. Dataset fingerprints prevent silently reseeding a mismatched store. Use a new `--db` path when changing a dataset.
+The synthetic store uses `--data manuals.json --db sample-store/manualgraph.rl`. Dataset fingerprints prevent silently reseeding a mismatched store. Use a new `--db` path when changing a dataset. Keep the bundled JSON bytes unchanged when opening the distributed stores; `.gitattributes` preserves their original line endings.
 
 Ranking is deterministic English keyword matching with authored aliases. Relate supplies the multi-hop evidence and concept traversals. There are no embeddings, model-generated diagnoses, or general natural-language understanding claims.
 

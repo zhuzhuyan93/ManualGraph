@@ -1,48 +1,55 @@
-# ManualGraph — Offline Equipment Intelligence
+# ManualGraph — Follow the evidence
 
 Submitted entry: https://devpost.com/software/manualgraph
 
-Published 90-second narrated demo: https://youtu.be/XditxOqfJtc
+Live browser demo: https://zhuzhuyan93.github.io/ManualGraph/?collection=arduino
+
+Published 94-second narrated screen recording: https://youtu.be/Lj-kXh9YnX8
 
 ## Inspiration
 
-A manual describes one device. Troubleshooting often begins with a symptom and a need to understand which component, possible cause and instruction actually belong together. We wanted to make that chain inspectable without a cloud service or an answer invented by a language model.
+“Detected as generic ESP32” sounds like one problem. For an Arduino Nano ESP32 and an UNO R4 WiFi, the official documentation points to different possible causes and restoration paths. A useful troubleshooting tool must preserve that distinction while helping people discover related knowledge.
+
+ManualGraph is a documentation workbench for makers and technical support teams: start with a symptom, narrow the equipment, and follow a check back to the source that supports it.
 
 ## What it does
 
-ManualGraph searches a small collection of synthetic civilian equipment manuals, explains each result through an evidence path, and lets users inspect exact source sections. Shared concepts expose relationships between devices: an air purifier's airflow restriction can lead to a vacuum's suction case or a projector's cooling case, while each device keeps its own source and check.
+Try it immediately at https://zhuzhuyan93.github.io/ManualGraph/?collection=arduino — no installation, account or API key.
 
-## How it works
+Search **generic esp32** and choose **Arduino Nano ESP32**. Case ARD05 explains that its Arduino bootloader may be missing. Follow the shared **USB device identification** concept to ARD06, **Arduino UNO R4 WiFi**: a similar symptom concerns USB bridge firmware. Each case retains its own equipment, possible cause, check and exact supporting excerpt.
 
-The application embeds Relate 1.6.0 directly in Python. Parameterized Cypher creates a persistent local graph and queries it on every search. A dedicated database worker owns the native connection, allowing concurrent local HTTP requests without crossing connection thread boundaries. Case nodes preserve evidence provenance; a separate Case-to-Concept-to-Case traversal finds related documentation. A plain JavaScript interface renders native graph data as an interactive SVG and opens source evidence.
+The official-source collection adapts eight Arduino Help Center articles into twelve curated documentation cases across six board scopes. It includes the original source snapshots, pinned revision, line ranges, SHA-256 hashes and CC BY-SA 4.0 attribution. These are documentation cases, not observed repairs or independently tested fixes.
 
-There are no paid services, model downloads, embeddings, API keys or remote frontend assets. Initial dependency installation requires internet; the installed application runs locally.
+Users can import a structured JSON knowledge pack. Validation and graph construction finish before the application switches collections; an invalid file leaves the current graph available. Downloadable case briefs preserve exact evidence and attribution for a support handoff. A separate collection provides 24 clearly labeled synthetic cases for regression demonstrations.
 
-## Verified functionality
+## How we built it
 
-Native Cypher, transaction rollback, persistence after close/reopen, live query updates, concurrent access, evidence isolation and HTTP behavior are covered by executed automated tests. Desktop/mobile browser results and exact counts are in `reports/TEST_REPORT.md`. Synthetic evaluation inputs and all retrieved case IDs are included. No claim is made about real-manual accuracy, general semantic understanding or untested platforms.
+Relate 1.6.0 powers both runtimes. The native Python application stores an inspectable graph in a single `.rl` file, with one owner thread handling database calls. The browser runs the real Relate WASM engine in a dedicated worker. Its graph is session-only, and imports stay in the browser. There is no separate database server or cloud inference dependency.
 
-## Challenges
+Parameterized Cypher follows equipment → case → possible cause/check → supporting section. A separate case → concept ← case traversal discovers related cases without transferring a procedure between devices. Search uses deterministic English keywords and authored aliases; it does not claim semantic understanding or automated diagnosis.
 
-Native connection ownership and asynchronous UI updates require explicit coordination to avoid concurrency errors and stale evidence. Graph provenance is another challenge: sharing symptom nodes must not combine unrelated causes and checks. Case-specific paths solve this while shared Concept nodes retain cross-device discovery.
+The interface uses vanilla JavaScript and SVG, including keyboard-accessible graph inspection. A reproducible static build pins dependencies and retains engine and documentation licenses. CI verifies the native and browser flows before publishing the demo.
 
-## What is next
+## Challenges and what we learned
 
-Licensed real-manual ingestion, larger held-out retrieval evaluation, improved text normalization, and indexed retrieval at larger scale. These are future work, not implemented features.
+The most important boundary was provenance. A shared symptom should create a useful connection, not an unsupported recommendation. We kept causes, checks and evidence attached to their original case and made the device scope visible.
 
-## AI and third-party disclosure
+Running the same application in Python and WASM also exposed differences in validation, asynchronous loading and database lifetimes. We added parity checks, atomic collection replacement and stale-response protection. A failed import or an older response must not silently replace the user's current context.
 
-ChatGPT and desktop Codex assisted in design, implementation, synthetic data authoring, tests and English documentation. A UI subagent and review subagents assisted development. Relate is the embedded database; Python provides the HTTP server; Playwright is used only for browser tests. See THIRD_PARTY.md for licenses. No company, customer or confidential data is included. The entrant must review and take responsibility for the final work.
+## Accomplishments
 
-## Two-minute demo script
+An install-free demonstration executes live graph queries, while the native version ships inspectable single-file stores. Executed Windows verification includes 38 native unit tests and 72 browser check groups across Chromium and Microsoft Edge, covering source integrity, native/browser parity, import failures, stale responses and large-graph rendering. Logs are in reports/TEST_REPORT.md.
 
-| Time | Action and narration |
-| --- | --- |
-| 0:00–0:15 | Open the local app. “ManualGraph connects symptoms to exact evidence, entirely on this computer. These six devices and 24 cases are synthetic.” |
-| 0:15–0:40 | Search weak airflow, filter AP-01, select S01. Show possible cause and its own check. |
-| 0:40–1:05 | Open source evidence. Show the exact section and the graph connections. Pan, zoom and focus a node. |
-| 1:05–1:30 | Follow Airflow restriction to the robot vacuum or projector. “Shared concepts reveal related documentation; they do not transfer a diagnosis.” |
-| 1:30–1:45 | Search poor pickup, then quantum banana. Show alias retrieval and honest no-results behavior. |
-| 1:45–2:00 | Show test report and persistence check. “Relate is embedded, persistent and queried live; no cloud API or database server.” |
+The repository includes reproducible source-pack generation, exact-evidence export and a short judge walkthrough. The original synthetic retrieval evaluation is explicitly labeled author-designed, not independent evidence of real-manual accuracy.
 
-This optional script remains a guide for a live walkthrough. The submitted demo is the original 90-second narrated screenshot presentation linked above, not a continuous screen recording.
+## What's next
+
+The next validation step is observation with real makers and support staff. Larger collections, PDF ingestion and assisted case authoring are future work. Any automated extraction would still need source ownership, model scope and human review before publication.
+
+## Attribution and AI assistance
+
+Arduino documentation and the adapted official-source collection are CC BY-SA 4.0, with attribution and changes recorded in the repository. Original application code and synthetic data are MIT licensed; Relate's Apache-2.0 license and notices are included. No Arduino endorsement is implied.
+
+ChatGPT and desktop Codex assisted with design, implementation, structured curation, testing, documentation and demo production, including implementation and review subagents. The demo uses Microsoft Edge neural speech synthesis. No employer, customer or confidential documents are included.
+
+Source and runnable project: https://github.com/zhuzhuyan93/ManualGraph

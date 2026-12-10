@@ -1,0 +1,25 @@
+{
+  "verified_at": "2026-12-11T07:10:05+08:00",
+  "source_commit": "a62d62fee3291253139296f757a77e4f657ffe80",
+  "url": "https://zhuzhuyan93.github.io/ManualGraph/?collection=arduino",
+  "method": "Visible UI interactions through the in-app browser",
+  "engine": "Relate 1.6.0",
+  "official_cases": 12,
+  "official_nodes": 88,
+  "checks": [
+    "Live engine and official collection loaded",
+    "Nano ESP32 filter and ARD05 result",
+    "Connected ARD06 retained UNO R4 WiFi scope and evidence",
+    "Raw source opened",
+    "Downloaded ARD06 evidence exactly matched the bundled excerpt and SHA-256",
+    "Two-case JSON imported",
+    "Duplicate-ID import rejected; previous collection preserved",
+    "Official collection restored",
+    "YouTube public playback and English subtitles",
+    "Devpost public page embeds new video and live link",
+    "Devpost SUBMITTED, 5/5, Project submitted!"
+  ],
+  "video_url": "https://youtu.be/Lj-kXh9YnX8",
+  "entry_url": "https://devpost.com/software/manualgraph",
+  "ci_run": "https://github.com/zhuzhuyan93/ManualGraph/actions/runs/48668106467"
+}

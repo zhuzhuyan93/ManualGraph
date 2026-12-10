@@ -43,3 +43,11 @@ The official Windows launcher was also tested from an isolated checkout with **n
 The original [synthetic retrieval evaluation](evaluation.json) remains an author-designed demonstration, not a held-out benchmark or an estimate of real-manual accuracy. Its alias gains should not be attributed to graph inference. Concept traversal discovers separate cases; it does not transfer their recommendations.
 
 No real hardware diagnosis, observed repair outcome or independent user study has been performed. The real data are curated official documentation. PDF extraction, semantic search and automatic case generation are outside the implemented scope. Component/symptom labels merge case-insensitively; exact evidence remains unchanged. The native HTTP service is loopback-only, not an authenticated shared deployment.
+
+## Published release verification — 11 December 2026
+
+Public source `a62d62fee3291253139296f757a77e4f657ffe80` passed [Linux verification and deployment](https://github.com/zhuzhuyan93/ManualGraph/actions/runs/48668106467): all native unit tests, both delivered stores, static build, native browser regression, native/WASM parity and collection flows. [Step results](v03/published-ci.json).
+
+The initial Linux run exposed a packaging issue: the tracked synthetic JSON had LF line endings while its distributed store fingerprint matched CRLF bytes. The release preserves the original JSON bytes under the existing `-text` attribute. A fresh Git archive then passed all 38 native tests and both store checks on Windows; Linux CI subsequently passed. Application logic, source excerpts and stored graphs were unchanged by this correction.
+
+The [public site](https://zhuzhuyan93.github.io/ManualGraph/?collection=arduino) was then exercised through its visible UI: live engine, board filter, related-case isolation, raw source, exact brief download, successful JSON import, failed duplicate-ID import preserving the current collection, and return to the official pack. The [submission receipt](SUBMISSION_RECEIPT.md) records the published video and Devpost confirmation.

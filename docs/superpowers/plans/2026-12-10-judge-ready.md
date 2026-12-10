@@ -16,34 +16,38 @@ The central demonstration is a hardware-specific distinction: Nano ESP32 and UNO
 
 ## Task 1: A real browser runtime
 
-Files: `static/browser-client.js`, `static/browser-worker.js`, `scripts/build_web.py`, `package.json`, lockfile, `tests/browser_runtime.py`; minimal changes in `static/app.js` and HTML URL handling.
+Files: `static/browser-client.js`, `static/browser-worker.js`, `scripts/build_web.py`, `package.json`, lockfile, `tests/browser_parity.py`; minimal changes in `static/app.js` and HTML URL handling.
 
-- [ ] Add a browser parity test for health (6 equipment, 24 cases), direct search `weak airflow`, related-case provenance, section lookup, scoped/full graph, missing evidence, unknown query, and malicious query text.
-- [ ] Install pinned WASM dependency; build a self-contained `web-dist/` using relative URLs, no CDN. Copy engine glue/WASM/snippets/licenses unchanged. Ignore generated files and node_modules.
-- [ ] Worker seeds the same `manuals.json` via parameterized Cypher, queries live for every request, ports the current response shape, catches envelope errors and worker failure. Use an isolated in-memory browser graph and clearly label its session lifetime; native `.rl` stays the durable deliverable.
-- [ ] Browser client has bounded request timeout, cancellation, startup failure handling; app selects adapter only in generated browser HTML. Native endpoints continue unchanged.
-- [ ] Run parity in Chromium and Edge. Confirm no remote network requests after local assets load. Run native unit tests. Commit only source/build manifests/tests, not generated files.
+- [x] Add a browser parity test for health (6 equipment, 24 cases), direct search `weak airflow`, related-case provenance, section lookup, scoped/full graph, missing evidence, unknown query, and malicious query text.
+- [x] Install pinned WASM dependency; build a self-contained `web-dist/` using relative URLs, no CDN. Copy engine glue/WASM/snippets/licenses unchanged. Ignore generated files and node_modules.
+- [x] Worker seeds the same `manuals.json` via parameterized Cypher, queries live for every request, ports the current response shape, catches envelope errors and worker failure. Use an isolated in-memory browser graph and clearly label its session lifetime; native `.rl` stays the durable deliverable.
+- [x] Browser client has bounded request timeout, cancellation, startup failure handling; app selects adapter only in generated browser HTML. Native endpoints continue unchanged.
+- [x] Run parity in Chromium and Edge. Confirm no remote network requests after local assets load. Run native unit tests. Commit only source/build manifests/tests, not generated files.
 
 ## Task 2: Bring a collection and take evidence away
 
 Files: `knowledge_pack.py`, `graph_store.py`, `app.py`, `static/knowledge-pack.js`, `static/app.js`, HTML/CSS, browser worker, `examples/`, tests.
 
-- [ ] Define version 2 case-pack validation: required text fields, bounded lengths and case count, unique case IDs, consistent equipment/manual/concept names, actual boolean synthetic metadata, no executable markup. Use original example data with clear provenance.
-- [ ] Native `--data` opens a new pack only with a matching/new database; preserve fingerprint mismatch refusal. Both runtime import flows build a separate in-memory store and swap only after validation/seeding succeeds. Native session wrapper serializes requests and closes only imported stores, leaving the original durable store intact. Browser worker swaps its graph handle. Failed import keeps the prior collection usable. Browser import never leaves the browser; native import stays on loopback via bounded same-origin JSON POST.
-- [ ] Add an inline, accessible collection panel with file input, schema/template download, built-in official Arduino and synthetic collections, selected name/case summary and explicit session-only storage wording. No interruptive modal is necessary. Use Impeccable context and craft floor before UI edits.
-- [ ] Add case brief download containing current symptom, equipment, possible cause, check, exact evidence, source title/section, related concept distinction, dataset disclosure, timestamp and engine version. Do not conflate related-device advice with the selected case.
-- [ ] Test malformed JSON, duplicate IDs, conflict labels, oversized fields, HTML-like content, failed import preservation, successful imported query, and exported brief exact evidence. Re-run native and browser regressions. Commit.
+- [x] Define version 2 case-pack validation: required text fields, bounded lengths and case count, unique case IDs, consistent equipment/manual/concept names, actual boolean synthetic metadata, no executable markup. Use original example data with clear provenance.
+- [x] Native `--data` opens a new pack only with a matching/new database; preserve fingerprint mismatch refusal. Both runtime import flows build a separate in-memory store and swap only after validation/seeding succeeds. Native session wrapper serializes requests and closes only imported stores, leaving the original durable store intact. Browser worker swaps its graph handle. Failed import keeps the prior collection usable. Browser import never leaves the browser; native import stays on loopback via bounded same-origin JSON POST.
+- [x] Add an inline, accessible collection panel with file input, schema/template download, built-in official Arduino and synthetic collections, selected name/case summary and explicit session-only storage wording. No interruptive modal is necessary. Use Impeccable context and craft floor before UI edits.
+- [x] Add case brief download containing current symptom, equipment, possible cause, check, exact evidence, source title/section, related concept distinction, dataset disclosure, timestamp and engine version. Do not conflate related-device advice with the selected case.
+- [x] Test malformed JSON, duplicate IDs, conflict labels, oversized fields, HTML-like content, failed import preservation, successful imported query, and exported brief exact evidence. Re-run native and browser regressions. Commit.
 
 ## Task 3: Demonstrate and publish the tested release
 
 Files: README, PRODUCT/DESIGN, evaluation/readiness docs, reports, CI workflow, Devpost copy, demo assets.
 
-- [ ] Add a 60-second judge walkthrough and browser/local mode comparison; disclose curated synthetic data and lexical limitations. Keep the original evaluation labeled authored rather than independent accuracy evidence.
-- [ ] Capture an actual running end-to-end flow at desktop/mobile sizes and check overflow, focus, loading/error and disabled controls. Address substantive findings through spec then quality review.
-- [ ] Build/deploy the static demo with pinned dependencies; verify live engine, search, import and evidence download at its published URL.
-- [ ] Record a concise real-interaction demo with professional Edge narration and accurate feature claims. Keep finite PCM mixing and existing media until replacement is verified.
-- [ ] Publish source/reports, refresh Devpost demo/materials, confirm submitted status, build final zip with checksum and links.
+- [x] Add a 60-second judge walkthrough and browser/local mode comparison; disclose curated official-source documentation and the separate synthetic data and lexical limitations. Keep the original evaluation labeled authored rather than independent accuracy evidence.
+- [x] Capture an actual running end-to-end flow at desktop/mobile sizes and check overflow, focus, loading/error and disabled controls. Address substantive findings through spec then quality review.
+- [x] Build/deploy the static demo with pinned dependencies; verify live engine, search, import and evidence download at its published URL.
+- [x] Record a concise real-interaction demo with professional Edge narration and accurate feature claims. Keep finite PCM mixing and existing media until replacement is verified.
+- [x] Publish source/reports, refresh Devpost demo/materials, confirm submitted status, build final zip with checksum and links.
 
 ## Baseline
 
 2026-12-10: current v0.2 source commit a43f02dd28bd73bef84abfc758b14f5472214713; 25 native tests pass. Existing public submission remains intact throughout development.
+
+## Completion evidence
+
+Native and browser verification, the Windows first-launch check, Linux CI, public-site checks and submission confirmation are recorded in `reports/TEST_REPORT.md` and `reports/SUBMISSION_RECEIPT.md`. Published implementation: `a62d62fee3291253139296f757a77e4f657ffe80`. Final source/media ZIP and its SHA-256 are delivered in the workspace outputs directory.

@@ -1,0 +1,38 @@
+ManualGraph evidence brief
+Exported: 2026-12-10T23:04:42.901Z
+Engine: Relate 1.6.0
+Collection: Arduino troubleshooting: official source pack
+Disclosure: Official Arduino source excerpts · Curated documentation cases, not tested repairs.
+Collection description: Twelve curated documentation cases across six board scopes. These are official-source summaries, not observed repair incidents or tested fixes.
+Collection license: CC-BY-SA-4.0
+Collection license_url: https://creativecommons.org/licenses/by-sa/4.0/
+Collection attribution: Adapted from Arduino Help Center by Arduino and contributors, CC BY-SA 4.0. ManualGraph added case labels, summaries, aliases and concept links; evidence excerpts are unchanged Markdown. No endorsement implied.
+Collection retrieved_at: 2026-12-10
+
+Selection: connected case, for exploration.
+Shared concepts connect separate cases for exploration. Each cause and check applies only to its own equipment and source; another device’s check is not a same-case recommendation.
+
+Case: ARD06
+Symptom: Detected as generic ESP32
+Equipment / scope: Arduino UNO R4 WiFi
+Component: USB bridge
+Possible cause: USB bridge firmware may be missing
+Manual-backed check: Confirm the board is UNO R4 WiFi, then consult the source link for restoring its USB connectivity firmware.
+Source title: Arduino Help Center / official troubleshooting documentation
+Section ID: ARD06
+Section: UNO R4 WiFi identified as ESP32
+Original source URL: https://github.com/arduino/help-center-content/blob/2abb89d4ead23308d75d367a0a8e77b2b3284197/content/Software%20Support/Upload/If-Arduino-IDE-detects-a-different-board-than-the-one-youve-connected.md#L42-L42
+Source license: CC-BY-SA-4.0
+Source author: Arduino and help-center-content contributors
+Source revision: 2abb89d4ead23308d75d367a0a8e77b2b3284197
+Source path: content/Software Support/Upload/If-Arduino-IDE-detects-a-different-board-than-the-one-youve-connected.md
+Source start line: 42
+Source end line: 42
+Source SHA-256 (supplied): dcc20acb77c0b4b70c6ebd2d682057f4e729beddf4f84efe217a575da84fe0be
+Evidence SHA-256 (checked on import): 56615a877c2568a1ba532d7ef0ba5e5a877c063630433c42157a0eba462630f0
+Scope note: UNO R4 WiFi only. Do not substitute the Nano ESP32 bootloader procedure.
+
+Evidence (exact excerpt):
+* If you're using an **Arduino UNO R4 WiFi**, but it's being detected as an ESP32 board, the USB bridge firmware may be missing. To solve the issue, follow [these instructions to restore the firmware using espflash](https://support.arduino.cc/hc/en-us/articles/16379769332892-Restore-the-USB-connectivity-firmware-on-UNO-R4-WiFi-with-espflash).
+
+End of evidence.

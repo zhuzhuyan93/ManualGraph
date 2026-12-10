@@ -1,0 +1,104 @@
+{
+  "source_commit": "a62d62fee3291253139296f757a77e4f657ffe80",
+  "run_url": "https://github.com/zhuzhuyan93/ManualGraph/actions/runs/48668106467",
+  "jobs": [
+    {
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T23:00:31Z",
+      "completed_at": "2026-12-10T23:01:51Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install pinned dependencies",
+          "conclusion": "success"
+        },
+        {
+          "name": "Native tests",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify distributed single-file stores",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build static browser application",
+          "conclusion": "success"
+        },
+        {
+          "name": "Native browser regression checks",
+          "conclusion": "success"
+        },
+        {
+          "name": "Native and WASM parity checks",
+          "conclusion": "success"
+        },
+        {
+          "name": "Collection import and provenance checks",
+          "conclusion": "success"
+        },
+        {
+          "name": "Configure Pages",
+          "conclusion": "success"
+        },
+        {
+          "name": "Upload tested site",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T23:01:56Z",
+      "completed_at": "2026-12-10T23:02:07Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Deploy tested build",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}
