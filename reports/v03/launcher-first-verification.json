@@ -1,0 +1,31 @@
+{
+  "source_commit": "d16ca918f54e3f4f1ae3cdb4cdd76a4afbba938b",
+  "first_install": true,
+  "launcher": "Start Official Demo.cmd",
+  "port": 8768,
+  "health": {
+    "status": "ok",
+    "engine": "Relate",
+    "version": "1.6.0",
+    "collection": {
+      "schema_version": 2,
+      "synthetic": false,
+      "name": "Arduino troubleshooting: official source pack",
+      "description": "Twelve curated documentation cases across six board scopes. These are official-source summaries, not observed repair incidents or tested fixes.",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Adapted from Arduino Help Center by Arduino and contributors, CC BY-SA 4.0. ManualGraph added case labels, summaries, aliases and concept links; evidence excerpts are unchanged Markdown. No endorsement implied.",
+      "source_revision": "2abb89d4ead23308d75d367a0a8e77b2b3284197",
+      "retrieved_at": "2026-12-10",
+      "kind": "official",
+      "fingerprint": "b72984ada428ce83f3efa30d09fe4e2e3c62f473490b6d8e723f4f765234c510",
+      "example_query": "generic esp32",
+      "disclosure": "Official Arduino source excerpts · Curated documentation cases, not tested repairs."
+    },
+    "equipment_count": 6,
+    "case_count": 12,
+    "node_count": 88,
+    "edge_count": 119
+  },
+  "python_created": true
+}

@@ -1,8 +1,11 @@
 # Third-party components
 
 - **relate-db 1.6.0** — embedded graph engine, Apache-2.0. Installed from [PyPI](https://pypi.org/project/relate-db/1.6.0/). Its native binary and bundled dependencies retain their own notices; this source package does not redistribute those binaries.
+- **@relate/relate-wasm 1.6.0** — browser graph engine, Apache-2.0, pinned by `package-lock.json`. The static build copies the complete npm package unchanged to `vendor/relate/`, including glue, WASM and snippets. The npm package declares its license but does not include the license text or dependency notices; `licenses/relate-LICENSE` and `licenses/relate-THIRDPARTY-NOTICES.md` are unchanged copies from [upstream v1.6.0](https://github.com/relatedb/relate/tree/2b535825d8217c709bbf6ce0a199e62317afa9b7), supplied alongside the browser engine as `LICENSE` and `THIRDPARTY-NOTICES.md`.
 - **Python 3.12** — runtime, Python Software Foundation License.
 - **Playwright 1.65.3** — optional browser testing dependency, Apache-2.0. Its downloaded browsers retain their vendor licenses. Not needed to run ManualGraph.
 - **uv** — optional installer, MIT / Apache-2.0. Not a runtime dependency.
+- **Arduino Help Center documentation** — Arduino and help-center-content contributors, CC BY-SA 4.0, pinned to commit `2abb89d4ead23308d75d367a0a8e77b2b3284197`. Eight source Markdown snapshots and twelve adapted cases are bundled in `examples/arduino-official/`. The official native sample store contains those adapted records. These materials are excluded from the application's MIT license and remain CC BY-SA 4.0. See [attribution, modifications and full license](examples/arduino-official/README.md). No endorsement is implied.
+- **Microsoft Edge online TTS via edge-tts 7.4.2** — used during demo production for AI narration, not by the running application. The demo uses the generic `en-US-AndrewNeural` voice; no person's voice was cloned.
 
-The interface uses system fonts, CSS and original SVG geometry; no remote font, icon library, photograph or external manual is bundled. All equipment names and text in manuals.json are fictional and authored for this demonstration.
+The interface uses system fonts, CSS and original SVG geometry. No remote font, icon library or photograph is bundled. `manuals.json` remains the separate, original synthetic dataset with fictional equipment. The official Arduino pack contains real source documentation and explicitly identifies authored adaptations. Image references inside source Markdown remain text; image files were not copied.

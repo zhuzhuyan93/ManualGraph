@@ -1,6 +1,11 @@
 'use strict';
 
-(() => {
+(async () => {
+  const {setupCollections, renderCollection} = await import('./collection-ui.js');
+  const {downloadBrief} = await import('./brief.js');
+  const {graphView} = await import('./graph-view.js');
+  const {evidenceContent} = await import('./evidence.js');
+  const {placeGraphLabels} = await import('./graph-labels.js');
   const $ = (id) => document.getElementById(id);
   const svgNS = 'http://www.w3.org/2000/svg';
   const state = {
@@ -8,7 +13,22 @@
     graphSequence: 0, selectionSequence: 0, sourceSequence: 0, graph: null, graphScope: 'case',
     focusedNode: null, view: { x: 0, y: 0, scale: 1 }, nodeElements: new Map(),
     edgeElements: [], searchController: null, graphController: null, sourceController: null,
+    collectionEpoch: 0, changing: false, health: null,
+    recordContexts: new WeakMap(), layout: null,
   };
+
+  // Move the existing section so reading order and keyboard order agree at
+  // every breakpoint. Its content, handlers and disclosure remain the same.
+  const mobileWorkspace = window.matchMedia('(max-width: 760px)');
+  function placeRelatedCases() {
+    const related = $('related-section'), active = document.activeElement;
+    const restoreFocus = related.contains(active);
+    if (mobileWorkspace.matches) $('workspace').insertBefore(related, document.querySelector('.graph-pane'));
+    else document.querySelector('.results-pane').append(related);
+    if (restoreFocus) active.focus({preventScroll:true});
+  }
+  mobileWorkspace.addEventListener('change', placeRelatedCases);
+  placeRelatedCases();
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -36,7 +56,11 @@
     if (error.name === 'AbortError') return 'The local engine took too long to respond.';
     return error.message || 'The local engine could not be reached.';
   }
-  async function api(path, signal) {
+  async function api(path, signal, payload, fingerprint = state.health?.collection.fingerprint) {
+    if (!payload && fingerprint && path.split('?')[0] !== '/api/health') {
+      path += `${path.includes('?') ? '&' : '?'}_collection=${encodeURIComponent(fingerprint)}`;
+    }
+    if (window.ManualGraphBrowser) return window.ManualGraphBrowser.request(path, { signal, payload });
     const timeout = new AbortController();
     const abort = () => timeout.abort();
     if (signal) {
@@ -45,11 +69,12 @@
     }
     const timer = setTimeout(abort, 15000);
     try {
-      const response = await fetch(path, { signal: timeout.signal, headers: { Accept: 'application/json' }, cache: 'no-store' });
+      const response = await fetch(path, { signal: timeout.signal, headers: { Accept: 'application/json', ...(payload ? {'Content-Type':'application/json'} : {}) },
+        method:payload ? 'POST' : 'GET', body:payload ? JSON.stringify(payload) : undefined, cache: 'no-store' });
       let data;
       try { data = await response.json(); }
       catch { throw new Error('The local engine returned an unreadable response.'); }
-      if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
+      if (!response.ok) throw Object.assign(new Error(data.error || `Request failed (${response.status}).`), {status:response.status});
       return data;
     } catch (error) {
       if (error instanceof TypeError) throw new Error('Cannot reach the local engine. Check that ManualGraph is running.');
@@ -60,29 +85,46 @@
     }
   }
 
+  function displayHealth(health) {
+    state.health = health;
+    $('engine-status').className = 'engine-status';
+    $('engine-label').textContent = `${health.engine} ${health.version} · live`;
+    $('engine-status').title = `Health confirmed ${new Date().toLocaleTimeString()}`;
+    renderCollection(health);
+    $('dataset-summary').textContent = `${health.equipment_count} equipment / scopes · ${health.case_count} cases · ${health.node_count} nodes`;
+    $('health-retry').hidden = true;
+    $('health-retry').disabled = false;
+  }
+
   async function loadHealth() {
+    if (state.changing) return;
+    const epoch = state.collectionEpoch;
     $('health-retry').disabled = true;
     try {
       const health = await api('/api/health');
+      if (epoch !== state.collectionEpoch) return;
       if (!['ok', 'ready', 'healthy'].includes(String(health.status).toLowerCase())) throw new Error('The engine is not ready.');
-      $('engine-status').className = 'engine-status';
-      $('engine-label').textContent = `${health.engine} ${health.version} · live`;
-      $('engine-status').title = `Health confirmed ${new Date().toLocaleTimeString()}`;
-      $('dataset-summary').textContent = `${health.equipment_count} equipment · ${health.case_count} cases · ${health.node_count} nodes`;
-      $('health-retry').hidden = true;
+      if (state.health && state.health.collection.fingerprint !== health.collection.fingerprint) {
+        beforeCollectionChange();
+        await activateCollection(health);
+      } else displayHealth(health);
+      return health;
     } catch (error) {
+      if (epoch !== state.collectionEpoch) return;
       $('engine-status').className = 'engine-status is-error';
       $('engine-label').textContent = 'Engine unavailable';
       $('engine-status').title = errorMessage(error);
       $('dataset-summary').textContent = 'Local collection unavailable';
       $('health-retry').hidden = false;
-    } finally { $('health-retry').disabled = false; }
+    } finally { if (epoch === state.collectionEpoch) $('health-retry').disabled = false; }
   }
 
   async function loadEquipment() {
+    const epoch = state.collectionEpoch;
     const select = $('equipment-filter');
     try {
       const data = await api('/api/equipment');
+      if (epoch !== state.collectionEpoch) return;
       select.replaceChildren(element('option', '', 'All equipment'));
       select.firstChild.value = '';
       for (const equipment of data.equipment) {
@@ -93,6 +135,8 @@
       select.disabled = false;
       $('equipment-error').hidden = true;
     } catch (error) {
+      if (epoch !== state.collectionEpoch) return;
+      if (error.status === 409) { await loadHealth(); return; }
       $('equipment-error').hidden = false;
       $('equipment-error').replaceChildren(document.createTextNode('Equipment filter unavailable. '), button('Retry', 'text-button', loadEquipment));
       select.disabled = true;
@@ -128,6 +172,7 @@
   }
 
   async function search() {
+    if (state.changing) return;
     const query = $('search-input').value.trim();
     if (!query) {
       $('search-input').focus();
@@ -152,6 +197,10 @@
       if (sequence !== state.searchSequence) return;
       const results = Array.isArray(data.results) ? data.results : [];
       const related = Array.isArray(data.related) ? data.related : [];
+      // Provenance belongs to this search response, independently of later
+      // health polling or a collection switch in another native browser tab.
+      const context = structuredClone({collection:data.collection, engine:data.engine, version:data.version});
+      for (const record of [...results, ...related]) state.recordContexts.set(record, context);
       state.records = new Map([...results, ...related].map((record) => [record.id, record]));
       state.relatedIds = new Set(related.map((record) => record.id));
       $('result-count').textContent = results.length;
@@ -172,6 +221,7 @@
       }
     } catch (error) {
       if (sequence !== state.searchSequence) return;
+      if (error.status === 409) { await loadHealth(); return; }
       $('search-summary').textContent = 'Search could not finish.';
       $('results').replaceChildren(emptyState('Search unavailable', errorMessage(error), search));
       clearSelection();
@@ -196,6 +246,9 @@
     $('graph-scope').disabled = true;
   }
   function selectCase(record, related = false, reveal = false) {
+    if (state.changing) return;
+    const context = state.recordContexts.get(record);
+    if (!context) return;
     state.selected = record;
     state.selectionSequence += 1;
     state.sourceController?.abort();
@@ -208,6 +261,7 @@
     equipment.append(element('span', '', record.component));
     fragment.append(equipment);
     if (related) fragment.append(element('p', 'case-context', 'Connected case: its cause and check apply only to the equipment shown here.'));
+    if (record.scope_note) fragment.append(element('p', 'case-context', record.scope_note));
     const facts = element('dl', 'case-facts');
     const cause = element('div');
     cause.append(element('dt', '', 'Possible cause in this manual'), element('dd', '', record.cause));
@@ -228,8 +282,19 @@
     const evidence = element('section', 'evidence-block');
     evidence.setAttribute('aria-label', 'Source evidence');
     const evidenceHeader = element('div', 'evidence-header');
-    evidenceHeader.append(element('h3', '', 'Source evidence'), element('span', '', 'SYNTHETIC MANUAL'));
-    evidence.append(evidenceHeader, element('blockquote', 'evidence-excerpt', record.evidence));
+    evidenceHeader.append(element('h3', '', 'Source evidence'), element('span', '', context.collection.synthetic ? 'SYNTHETIC MANUAL' : 'DOCUMENTATION EXCERPT'));
+    const excerpt = element('blockquote', 'evidence-excerpt');
+    excerpt.append(evidenceContent(record.evidence));
+    evidence.append(evidenceHeader, excerpt);
+    if (record.source_url) {
+      const provenance = element('div', 'source-provenance');
+      provenance.append(element('p', '', [record.source_license,record.source_author].filter(Boolean).join(' · ')));
+      if (record.source_revision) provenance.append(element('p', '', `Revision: ${record.source_revision}`));
+      const link = element('a', 'text-button', 'Open original source');
+      link.id = 'original-source'; link.href = record.source_url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      provenance.append(link);
+      evidence.append(provenance);
+    }
     const source = button('', 'source-button', () => revealSection(record, source, content));
     source.id = 'source-button';
     source.setAttribute('aria-expanded', 'false');
@@ -242,10 +307,16 @@
     content.id = 'source-content';
     content.hidden = true;
     evidence.append(source, content);
+    const download = button('Download brief', 'secondary-button', () => {
+      if (state.changing || state.selected !== record) return;
+      downloadBrief(structuredClone(record), structuredClone(context.collection), structuredClone(context), related);
+    });
+    download.id = 'download-brief';
+    evidence.append(download);
     fragment.append(evidence);
     $('case-detail').replaceChildren(fragment);
     $('graph-scope').disabled = false;
-    $('graph-scope').textContent = 'View full graph';
+    $('graph-scope').textContent = 'View collection graph';
     loadGraph(record.id);
     if (reveal && window.matchMedia('(max-width: 760px)').matches) {
       const heading = $('case-detail').querySelector('.case-title');
@@ -256,6 +327,7 @@
   }
 
   async function revealSection(record, source, content) {
+    if (state.changing) return;
     if (source.getAttribute('aria-expanded') === 'true') {
       state.sourceSequence += 1;
       state.sourceController?.abort();
@@ -277,12 +349,14 @@
     state.sourceController?.abort();
     state.sourceController = new AbortController();
     try {
-      const section = await api(`/api/section?${new URLSearchParams({ id: record.section_id })}`, state.sourceController.signal);
+      const section = await api(`/api/section?${new URLSearchParams({ id: record.section_id })}`, state.sourceController.signal,
+        undefined, state.recordContexts.get(record)?.collection.fingerprint);
       if (!isLatestRequest()) return;
       content.replaceChildren(element('h4', '', section.title), element('p', 'source-disclosure', `${section.manual} · ${section.synthetic ? 'Synthetic demonstration source' : 'Source section'}`), element('p', 'source-text', section.text));
       content.dataset.loaded = 'true';
     } catch (error) {
       if (!isLatestRequest()) return;
+      if (error.status === 409) { await loadHealth(); return; }
       content.replaceChildren(element('p', 'inline-error', errorMessage(error)), button('Retry source', 'text-button', () => {
         source.setAttribute('aria-expanded', 'false');
         revealSection(record, source, content);
@@ -294,6 +368,7 @@
     state.graphSequence += 1;
     state.graphController?.abort();
     state.graph = null;
+    state.layout = null;
     state.focusedNode = null;
     state.nodeElements = new Map();
     state.edgeElements = [];
@@ -305,10 +380,12 @@
     $('node-inspector').replaceChildren(element('p', '', 'Select a node to inspect its connections.'));
   }
   async function loadGraph(caseId) {
+    if (state.changing) return;
     const sequence = ++state.graphSequence;
     state.graphController?.abort();
     state.graphController = new AbortController();
     state.graph = null;
+    state.layout = null;
     state.focusedNode = null;
     state.nodeElements = new Map();
     state.edgeElements = [];
@@ -316,22 +393,28 @@
     $('graph-nodes').replaceChildren();
     $('graph-edges').replaceChildren();
     state.graphScope = caseId ? 'case' : 'all';
-    $('graph-scope').textContent = caseId ? 'View full graph' : state.selected ? 'Back to selected case' : 'Full graph';
+    $('graph-scope').textContent = caseId ? 'View collection graph' : state.selected ? 'Back to selected case' : 'Collection graph';
     $('graph-state').hidden = false;
     $('graph-state').textContent = 'Loading connections…';
     $('node-inspector').replaceChildren(element('p', '', 'Select a node to inspect its connections.'));
     $('knowledge-graph').setAttribute('aria-busy', 'true');
     try {
-      const graph = await api(caseId ? `/api/graph?${new URLSearchParams({ case: caseId })}` : '/api/graph', state.graphController.signal);
+      const graph = await api(caseId ? `/api/graph?${new URLSearchParams({ case: caseId })}` : '/api/graph', state.graphController.signal,
+        undefined, state.recordContexts.get(state.selected)?.collection.fingerprint || state.health?.collection.fingerprint);
       if (sequence !== state.graphSequence) return;
       if (!Array.isArray(graph.nodes) || !Array.isArray(graph.edges)) throw new Error('The engine returned an incomplete graph.');
-      state.graph = graph;
-      $('graph-description').textContent = `${caseId ? `Case ${caseId} and connected cases` : 'Full local collection'} · ${graph.nodes.length} nodes · ${graph.edges.length} connections`;
-      renderGraph(graph);
+      const view = graphView(graph, state.selected?.id);
+      state.graph = view;
+      const scope = caseId ? `Case ${caseId} and connected cases` : 'Collection graph';
+      $('graph-description').textContent = view.limited
+        ? `${scope} · showing ${view.nodes.length} of ${view.total_nodes} nodes · ${view.edges.length} of ${view.total_edges} connections. Display limited to keep controls responsive; select a search result to inspect its case.`
+        : `${scope} · ${graph.nodes.length} nodes · ${graph.edges.length} connections`;
+      renderGraph(view);
       $('graph-state').hidden = graph.nodes.length > 0;
       if (!graph.nodes.length) $('graph-state').textContent = 'No connections are available for this case.';
     } catch (error) {
       if (sequence !== state.graphSequence) return;
+      if (error.status === 409) { await loadHealth(); return; }
       state.graph = null;
       $('graph-state').replaceChildren(element('p', '', errorMessage(error)), button('Retry graph', 'text-button', () => loadGraph(caseId)));
       $('graph-state').hidden = false;
@@ -390,20 +473,9 @@
     }
     return { nodes, map, edges, activeId };
   }
-  function labelLines(label) {
-    const text = String(label);
-    if (text.length <= 23) return [text];
-    const words = text.split(/\s+/);
-    const lines = [''];
-    for (const word of words) {
-      if (lines[lines.length - 1].length + word.length > 23 && lines[lines.length - 1]) lines.push('');
-      lines[lines.length - 1] += `${lines[lines.length - 1] ? ' ' : ''}${word}`;
-    }
-    if (lines.length > 2) return [lines[0], `${lines[1].slice(0, 21)}…`];
-    return lines.map((line) => line.length > 25 ? `${line.slice(0, 23)}…` : line);
-  }
   function renderGraph(graph) {
     const layout = layoutGraph(graph);
+    state.layout = layout;
     $('knowledge-graph').classList.toggle('is-overview', !graph.selected_case);
     state.nodeElements = new Map();
     state.edgeElements = [];
@@ -425,15 +497,7 @@
       const group = svgElement('g', { class: `graph-node type-${type.replace(/[^a-z]/g, '')}`, transform: `translate(${node.x} ${node.y})`, tabindex: '0', role: 'button', 'aria-label': `${node.type}: ${node.label}. Press Enter to inspect.`, 'aria-pressed': 'false' });
       const title = svgElement('title'); title.textContent = `${node.type}: ${node.label}`;
       group.append(title, svgElement('circle', { r: radius + 5, class: 'node-focus-ring' }), svgElement('circle', { r: radius }));
-      if (isCase) {
-        const center = svgElement('text', { 'text-anchor': 'middle', y: 3, class: 'node-center-text' });
-        center.textContent = String(node.id).replace(/^case:/, '');
-        group.append(center);
-      }
       const label = svgElement('text', { 'text-anchor': 'middle', y: radius + 17, class: 'node-label' });
-      labelLines(node.label).forEach((line, index) => {
-        const span = svgElement('tspan', { x: 0, dy: index ? 14 : 0 }); span.textContent = line; label.append(span);
-      });
       group.append(label);
       group.addEventListener('click', (event) => { event.stopPropagation(); focusNode(node.id); });
       group.addEventListener('keydown', (event) => {
@@ -447,6 +511,7 @@
     $('graph-edges').replaceChildren(edgeFragment);
     $('graph-nodes').replaceChildren(nodeFragment);
     resetView();
+    placeGraphLabels(layout, state.nodeElements, $('knowledge-graph'));
     $('node-inspector').replaceChildren(element('p', '', 'Select a node to inspect its connections.'));
   }
 
@@ -466,18 +531,19 @@
       line.classList.toggle('is-focused', selected);
       line.classList.toggle('is-muted', Boolean(id) && !selected);
     }
+    placeGraphLabels(state.layout, state.nodeElements, $('knowledge-graph'), id);
     const node = state.graph.nodes.find((item) => item.id === id);
     if (!node) { $('node-inspector').replaceChildren(element('p', '', 'Select a node to inspect its connections.')); return; }
     const connected = state.graph.edges.filter((edge) => edge.source === id || edge.target === id);
     const fragment = document.createDocumentFragment();
-    fragment.append(element('h3', '', node.label), element('p', 'node-meta', `${node.type} · ${connected.length} ${connected.length === 1 ? 'connection' : 'connections'}`));
+    fragment.append(element('h3', '', node.label), element('p', 'node-meta', `${node.type} · ${connected.length} ${connected.length === 1 ? 'connection' : 'connections'}${state.graph.limited ? ' shown' : ''}`));
     const list = element('ul', 'node-connections');
     const map = new Map(state.graph.nodes.map((item) => [item.id, item]));
     for (const edge of connected.slice(0, 6)) {
       const other = map.get(edge.source === id ? edge.target : edge.source);
       list.append(element('li', '', `${edge.source === id ? '→' : '←'} ${edge.label}: ${other?.label || 'Connected node'}`));
     }
-    if (connected.length > 6) list.append(element('li', '', `And ${connected.length - 6} more connections in the graph.`));
+    if (connected.length > 6) list.append(element('li', '', `And ${connected.length - 6} more connections in this view.`));
     fragment.append(list);
     const knownCases = (node.case_ids || []).map((caseId) => state.records.get(caseId)).filter(Boolean);
     if (knownCases.length) {
@@ -512,6 +578,9 @@
 
   let drag = null;
   const graphSvg = $('knowledge-graph');
+  new ResizeObserver(() => {
+    if (state.layout) placeGraphLabels(state.layout, state.nodeElements, graphSvg, state.focusedNode);
+  }).observe(graphSvg);
   graphSvg.addEventListener('pointerdown', (event) => {
     if (event.button !== 0 || event.target.closest('.graph-node')) return;
     const point = svgPoint(event);
@@ -555,11 +624,57 @@
   $('graph-scope').addEventListener('click', () => loadGraph(state.graphScope === 'case' ? null : state.selected?.id));
   $('search-form').addEventListener('submit', (event) => { event.preventDefault(); search(); });
   $('equipment-filter').addEventListener('change', search);
-  for (const example of document.querySelectorAll('.example-query')) example.addEventListener('click', () => { $('search-input').value = example.dataset.query; search(); });
+  function setExamples(collection) {
+    const examples = collection?.kind === 'official' ? ['generic esp32','board not detected']
+      : collection?.kind === 'synthetic' ? ['poor pickup','not charging'] : [collection?.example_query || ''];
+    $('example-queries').replaceChildren(document.createTextNode('Try '));
+    examples.forEach((query,index) => {
+      if (index) $('example-queries').append(document.createTextNode(' or '));
+      const example = button(query, 'text-button example-query', () => { $('search-input').value = query; search(); });
+      example.dataset.query = query;
+      $('example-queries').append(example);
+    });
+  }
+  function beforeCollectionChange() {
+    state.changing = true; state.collectionEpoch += 1; state.searchSequence += 1; state.sourceSequence += 1;
+    state.searchController?.abort();
+    clearSelection(); clearGraph('Loading a new collection…');
+    state.records.clear(); state.relatedIds.clear();
+    $('results').replaceChildren(); $('related-section').hidden = true;
+    $('case-detail').replaceChildren(emptyState('Loading collection', 'Finding the first supported case…'));
+    $('search-button').disabled = true; $('equipment-filter').disabled = true;
+  }
+  async function activateCollection(health) {
+    displayHealth(health);
+    state.changing = false;
+    setExamples(health.collection);
+    $('search-input').value = health.collection.example_query;
+    $('search-input').placeholder = `Try ${health.collection.example_query}`;
+    $('search-button').disabled = false;
+    await loadEquipment();
+    await search();
+  }
+  const collections = setupCollections({api,
+    beforeChange:beforeCollectionChange,
+    loaded:activateCollection,
+    async failed() {
+      state.changing = false; $('search-button').disabled = false;
+      await loadEquipment(); await search();
+    }
+  });
   $('health-retry').addEventListener('click', () => { loadHealth(); loadEquipment(); search(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loadHealth(); });
   setInterval(() => { if (!document.hidden) loadHealth(); }, 30000);
-  loadHealth();
-  loadEquipment();
-  search();
+  const health = await loadHealth();
+  if (new URLSearchParams(location.search).get('collection') === 'arduino') {
+    await collections.loadBundled('arduino');
+  } else {
+    if (health?.collection) {
+      $('search-input').value = health.collection.example_query;
+      $('search-input').placeholder = `Try ${health.collection.example_query}`;
+      setExamples(health.collection);
+    }
+    await loadEquipment();
+    search();
+  }
 })();

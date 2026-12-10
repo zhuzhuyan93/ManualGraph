@@ -1,0 +1,12 @@
+{
+  "name": "manualgraph-browser",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Self-contained, session-only Relate browser demo",
+  "scripts": {
+    "build": "python scripts/build_web.py"
+  },
+  "dependencies": {
+    "@relate/relate-wasm": "1.6.0"
+  }
+}

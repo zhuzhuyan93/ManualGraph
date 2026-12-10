@@ -1,0 +1,23 @@
+PASS live WASM health 6/24/157/222 and equipment match native
+PASS direct and related paths retain their own native provenance
+PASS full/scoped graphs, aliases, unknown query and injection match native
+PASS missing evidence, unknown endpoint and input limits return API errors
+PASS unchanged UI uses the browser adapter and exact connected source
+PASS all loaded-session queries work offline with zero further network calls
+PASS live Cypher reflects mutations; engine error envelopes reject and recover
+PASS bounded startup/request timeouts, worker failure, abort cleanup and close
+{
+  "channel": "chromium",
+  "checks_passed": 8,
+  "checks": [
+    "live WASM health 6/24/157/222 and equipment match native",
+    "direct and related paths retain their own native provenance",
+    "full/scoped graphs, aliases, unknown query and injection match native",
+    "missing evidence, unknown endpoint and input limits return API errors",
+    "unchanged UI uses the browser adapter and exact connected source",
+    "all loaded-session queries work offline with zero further network calls",
+    "live Cypher reflects mutations; engine error envelopes reject and recover",
+    "bounded startup/request timeouts, worker failure, abort cleanup and close"
+  ]
+}
+

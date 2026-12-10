@@ -1,0 +1,393 @@
+{
+  "schema_version": 2,
+  "synthetic": false,
+  "name": "Arduino troubleshooting: official source pack",
+  "description": "Twelve curated documentation cases across six board scopes. These are official-source summaries, not observed repair incidents or tested fixes.",
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Adapted from Arduino Help Center by Arduino and contributors, CC BY-SA 4.0. ManualGraph added case labels, summaries, aliases and concept links; evidence excerpts are unchanged Markdown. No endorsement implied.",
+  "source_revision": "2abb89d4ead23308d75d367a0a8e77b2b3284197",
+  "retrieved_at": "2026-12-10",
+  "cases": [
+    {
+      "id": "ARD01",
+      "equipment_id": "ALL",
+      "equipment": "Arduino boards (general IDE checks)",
+      "component": "USB connection",
+      "symptom": "Board not detected",
+      "cause": "USB connection may not carry data",
+      "check": "Check for a data-capable USB cable and test a direct computer connection, as described in the source.",
+      "aliases": "missing port not showing no device charge only cable usb hub",
+      "concepts": [
+        {
+          "id": "usb-link",
+          "name": "USB data connection"
+        }
+      ],
+      "section_id": "ARD01",
+      "section_title": "Check board connection",
+      "manual": "Arduino Help Center / official troubleshooting documentation",
+      "evidence": "A common reason for a board not being detected is an issue with the USB connection. Follow the instructions below to ensure a proper setup:\n\n* *Use a Data USB Cable*: Connect your board with a data USB cable, not a charging-only cable.\n* *Test the USB Cable*: Confirm the cable is working by testing it with another device or trying a different cable.\n* *Connect directly*: Connect the board directly to your computer instead of through a USB hub.\n* *Try a Different USB Port*: If the board is still not detected, try a different USB port on your computer.",
+      "source_url": "https://github.com/arduino/help-center-content/blob/2abb89d4ead23308d75d367a0a8e77b2b3284197/content/Software%20Support/Upload/If-your-board-is-not-detected-by-Arduino-IDE.md#L21-L26",
+      "source_revision": "2abb89d4ead23308d75d367a0a8e77b2b3284197",
+      "source_license": "CC-BY-SA-4.0",
+      "source_author": "Arduino and help-center-content contributors",
+      "source_path": "content/Software Support/Upload/If-your-board-is-not-detected-by-Arduino-IDE.md",
+      "source_sha256": "477a7ebd0f42d051d43e701796a5d076962e6ee03b1c5ccd37bad384680cf5cc",
+      "source_start_line": 21,
+      "source_end_line": 26,
+      "source_excerpt_sha256": "7723149d0844ba1363cc11c19cb451f45bf135118740caedb6cc3b6eb387af0e",
+      "scope_note": "General IDE connection checks; a lit power LED alone does not establish a data connection."
+    },
+    {
+      "id": "ARD02",
+      "equipment_id": "ALL",
+      "equipment": "Arduino boards (general IDE checks)",
+      "component": "IDE port selection",
+      "symptom": "No upload port provided",
+      "cause": "No port has been selected",
+      "check": "Select the connected board and port in the Arduino IDE 2 board selector or Tools > Port menu.",
+      "aliases": "failed uploading no port selected missing upload port",
+      "concepts": [
+        {
+          "id": "port-selection",
+          "name": "Serial port selection"
+        },
+        {
+          "id": "board-configuration",
+          "name": "Board configuration"
+        }
+      ],
+      "section_id": "ARD02",
+      "section_title": "Select a port",
+      "manual": "Arduino Help Center / official troubleshooting documentation",
+      "evidence": "The error will occur if no **port** has been selected.\n\n## Select a port\n\nUse one of these methods to select a port:\n\n* If you're using Arduino IDE 2, click the **board selector**, then select one of the options to configure the board and port selection.\n\n  ![The board selector in IDE 2.](img/select-port.png)\n\n  When a board and port has been selected, this icon will be displayed:\n\n  ![The board selector menu with a connected Arduino UNO.](img/board-selector-uno-connected.png)\n\n* Alternatively, manually select the port with the **Tools > Port** menu bar option.",
+      "source_url": "https://github.com/arduino/help-center-content/blob/2abb89d4ead23308d75d367a0a8e77b2b3284197/content/Software%20Support/Upload/Failed-uploading-no-upload-port-provided.md#L12-L26",
+      "source_revision": "2abb89d4ead23308d75d367a0a8e77b2b3284197",
+      "source_license": "CC-BY-SA-4.0",
+      "source_author": "Arduino and help-center-content contributors",
+      "source_path": "content/Software Support/Upload/Failed-uploading-no-upload-port-provided.md",
+      "source_sha256": "a68a28ad4c50df5c5f3f63886073c9f0f76f7bee0590c9e5ec6c2333196a0d74",
+      "source_start_line": 12,
+      "source_end_line": 26,
+      "source_excerpt_sha256": "6339a8c4b7124c4109705a29086dee3b372c0c697080c92119e3f1e6ab9cac68",
+      "scope_note": "If no port is detected at all, follow the separate board-not-detected case."
+    },
+    {
+      "id": "ARD03",
+      "equipment_id": "NANO",
+      "equipment": "Arduino Nano (classic)",
+      "component": "FTDI USB driver",
+      "symptom": "FT232R USB UART warning in Windows",
+      "cause": "FTDI driver may be missing",
+      "check": "Use the linked official Arduino instructions to install the latest FTDI driver for this FT232R-based device.",
+      "aliases": "unknown device usb serial port driver not detected windows warning",
+      "concepts": [
+        {
+          "id": "usb-link",
+          "name": "USB data connection"
+        }
+      ],
+      "section_id": "ARD03",
+      "section_title": "Classic Nano / FT232R on Windows",
+      "manual": "Arduino Help Center / official troubleshooting documentation",
+      "evidence": "When connecting an FTDI FT232R-based device such as a classic official Arduino Nano to a Windows computer, it may show as a generic \"FT232R USB UART\" device with a warning sign in the Device Manager.\n\n![FT232R USB UART device with warning sign, under 'Other devices' in Device Manager](img/Classic_Nano_drivers.png)\n\nThe problem can be solved by [downloading and installing the latest FTDI driver](https://support.arduino.cc/hc/en-us/articles/4411305694610).",
+      "source_url": "https://github.com/arduino/help-center-content/blob/2abb89d4ead23308d75d367a0a8e77b2b3284197/content/Hardware%20Support/Nano%20Family/Classic-Nano-is-detected-as-unknown-FT232R-USB-UART-Windows.md#L6-L10",
+      "source_revision": "2abb89d4ead23308d75d367a0a8e77b2b3284197",
+      "source_license": "CC-BY-SA-4.0",
+      "source_author": "Arduino and help-center-content contributors",
+      "source_path": "content/Hardware Support/Nano Family/Classic-Nano-is-detected-as-unknown-FT232R-USB-UART-Windows.md",
+      "source_sha256": "880a3f939b3f1ab0b96fca7fd9f33e19b7c34ef3c214ca847ca072438b45e397",
+      "source_start_line": 6,
+      "source_end_line": 10,
+      "source_excerpt_sha256": "c518898e32ef31600401d777074320cf11c9dfa93583cfb3a737efc1c72c40e9",
+      "scope_note": "Applies to FTDI FT232R-based devices such as the official classic Nano; not every third-party Nano uses this chip."
+    },
+    {
+      "id": "ARD04",
+      "equipment_id": "NANO",
+      "equipment": "Arduino Nano (classic)",
+      "component": "IDE processor selection",
+      "symptom": "Sketch upload fails",
+      "cause": "Selected processor or bootloader may not match this Nano",
+      "check": "Check Tools > Processor: the source distinguishes ATmega328P, Old Bootloader, and ATmega168 variants.",
+      "aliases": "upload failed old bootloader processor cannot communicate nano",
+      "concepts": [
+        {
+          "id": "board-configuration",
+          "name": "Board configuration"
+        },
+        {
+          "id": "bootloader",
+          "name": "Board-specific bootloader"
+        }
+      ],
+      "section_id": "ARD04",
+      "section_title": "About the processor options",
+      "manual": "Arduino Help Center / official troubleshooting documentation",
+      "evidence": "Three processor options are available:\n\n* _ATmega328P_. Use this for Arduino Nano boards purchased in 2018 or later. This option is selected by default.\n* _ATmega328P (Old Bootloader)_. Use this if your Nano was purchased before 2018.\n* _ATmega168_. Used by some third-party Nano boards.\n\nIf you don't know which bootloader or processor is on your board, you can test them one by one by uploading a sketch. If the wrong processor is selected, Arduino IDE will be unable to communicate with the bootloader, and the upload will fail.\n\n---\n\n## Select processor in Arduino IDE\n\n1. In the menu bar, select _Tools > Board > Arduino AVR Boards > Arduino Nano_.\n\n2. Open the _Tools_ menu again, and find the _Processor_ row. The current selection will be displayed.\n\n3. Put your mouse cursor over the _Processor_ row to reveal the options.\n\n   ![Selecting the processor in Arduino IDE](img/select-nano-processor.png)\n\n4. Click on one of the options to change the selection.",
+      "source_url": "https://github.com/arduino/help-center-content/blob/2abb89d4ead23308d75d367a0a8e77b2b3284197/content/Hardware%20Support/Nano%20Family/Select-the-right-processor-for-Arduino-Nano.md#L15-L35",
+      "source_revision": "2abb89d4ead23308d75d367a0a8e77b2b3284197",
+      "source_license": "CC-BY-SA-4.0",
+      "source_author": "Arduino and help-center-content contributors",
+      "source_path": "content/Hardware Support/Nano Family/Select-the-right-processor-for-Arduino-Nano.md",
+      "source_sha256": "1c34206d8877f2354b6a57a97e7500c62ecd114c8ebfb1288eb38edd01510b3b",
+      "source_start_line": 15,
+      "source_end_line": 35,
+      "source_excerpt_sha256": "e727f08a9b036d64533a455038b76f93a0497483683e40ec741a193050829b5a",
+      "scope_note": "Classic Arduino Nano; the source ties Old Bootloader to boards purchased before 2018 and ATmega168 to some third-party variants."
+    },
+    {
+      "id": "ARD05",
+      "equipment_id": "NANO-ESP32",
+      "equipment": "Arduino Nano ESP32",
+      "component": "Arduino bootloader",
+      "symptom": "Detected as generic ESP32",
+      "cause": "Arduino bootloader may be missing",
+      "check": "Confirm the board is Nano ESP32, then follow the source link for restoring its default Arduino bootloader.",
+      "aliases": "wrong board identification generic esp32 detected incorrect",
+      "concepts": [
+        {
+          "id": "usb-identification",
+          "name": "USB device identification"
+        }
+      ],
+      "section_id": "ARD05",
+      "section_title": "Nano ESP32 identified as generic ESP32",
+      "manual": "Arduino Help Center / official troubleshooting documentation",
+      "evidence": "* If you're using an **Arduino Nano ESP32**, but it's being detected as a generic ESP32 board, the Arduino bootloader may be missing. To solve the issue, [reset the default Arduino bootloader](https://support.arduino.cc/hc/en-us/articles/9810414060188-Reset-the-Arduino-bootloader-on-the-Nano-ESP32).",
+      "source_url": "https://github.com/arduino/help-center-content/blob/2abb89d4ead23308d75d367a0a8e77b2b3284197/content/Software%20Support/Upload/If-Arduino-IDE-detects-a-different-board-than-the-one-youve-connected.md#L40-L40",
+      "source_revision": "2abb89d4ead23308d75d367a0a8e77b2b3284197",
+      "source_license": "CC-BY-SA-4.0",
+      "source_author": "Arduino and help-center-content contributors",
+      "source_path": "content/Software Support/Upload/If-Arduino-IDE-detects-a-different-board-than-the-one-youve-connected.md",
+      "source_sha256": "dcc20acb77c0b4b70c6ebd2d682057f4e729beddf4f84efe217a575da84fe0be",
+      "source_start_line": 40,
+      "source_end_line": 40,
+      "source_excerpt_sha256": "5c6129e7639b1e9000a97dab1bbc7a2a8a0611f35aadd576901f537f242225d9",
+      "scope_note": "Nano ESP32 only. The similarly named UNO R4 WiFi symptom has a different firmware path."
+    },
+    {
+      "id": "ARD06",
+      "equipment_id": "UNO-R4-WIFI",
+      "equipment": "Arduino UNO R4 WiFi",
+      "component": "USB bridge",
+      "symptom": "Detected as generic ESP32",
+      "cause": "USB bridge firmware may be missing",
+      "check": "Confirm the board is UNO R4 WiFi, then consult the source link for restoring its USB connectivity firmware.",
+      "aliases": "wrong board identification generic esp32 detected incorrect",
+      "concepts": [
+        {
+          "id": "usb-identification",
+          "name": "USB device identification"
+        },
+        {
+          "id": "usb-bridge",
+          "name": "USB bridge firmware"
+        }
+      ],
+      "section_id": "ARD06",
+      "section_title": "UNO R4 WiFi identified as ESP32",
+      "manual": "Arduino Help Center / official troubleshooting documentation",
+      "evidence": "* If you're using an **Arduino UNO R4 WiFi**, but it's being detected as an ESP32 board, the USB bridge firmware may be missing. To solve the issue, follow [these instructions to restore the firmware using espflash](https://support.arduino.cc/hc/en-us/articles/16379769332892-Restore-the-USB-connectivity-firmware-on-UNO-R4-WiFi-with-espflash).",
+      "source_url": "https://github.com/arduino/help-center-content/blob/2abb89d4ead23308d75d367a0a8e77b2b3284197/content/Software%20Support/Upload/If-Arduino-IDE-detects-a-different-board-than-the-one-youve-connected.md#L42-L42",
+      "source_revision": "2abb89d4ead23308d75d367a0a8e77b2b3284197",
+      "source_license": "CC-BY-SA-4.0",
+      "source_author": "Arduino and help-center-content contributors",
+      "source_path": "content/Software Support/Upload/If-Arduino-IDE-detects-a-different-board-than-the-one-youve-connected.md",
+      "source_sha256": "dcc20acb77c0b4b70c6ebd2d682057f4e729beddf4f84efe217a575da84fe0be",
+      "source_start_line": 42,
+      "source_end_line": 42,
+      "source_excerpt_sha256": "56615a877c2568a1ba532d7ef0ba5e5a877c063630433c42157a0eba462630f0",
+      "scope_note": "UNO R4 WiFi only. Do not substitute the Nano ESP32 bootloader procedure."
+    },
+    {
+      "id": "ARD07",
+      "equipment_id": "NATIVE-USB",
+      "equipment": "Arduino boards with native USB",
+      "component": "Sketch and native USB",
+      "symptom": "Sketch upload fails",
+      "cause": "Running sketch may interfere with USB communication",
+      "check": "Verify that the board supports this reset mode; consult the full source instructions to enter bootloader mode and reselect its port.",
+      "aliases": "upload failed resetting native usb bootloader reset double press",
+      "concepts": [
+        {
+          "id": "bootloader",
+          "name": "Board-specific bootloader"
+        },
+        {
+          "id": "port-selection",
+          "name": "Serial port selection"
+        }
+      ],
+      "section_id": "ARD07",
+      "section_title": "Try a bootloader reset if your board supports it",
+      "manual": "Arduino Help Center / official troubleshooting documentation",
+      "evidence": "Many Arduino boards have native USB functionality. On these boards, USB communication is handled by the same microcontroller that runs the sketch. This means that the sketch running on the board may interfere with the upload process, for example by causing the board to reset.\n\nYou can stop the sketch from running by activing the board's **bootloader**.\n\n> [!NOTE]\n> AVR-based boards like UNO R3, Mega, and the classic Nano have dedicated USB-to-serial chips, which allow sketches to be uploaded regardless of the sketch currently running on the main microcontroller. These boards do not have a bootloader mode.\n\n1. Find the reset button on the board.\n1. Press the button two times in quick succession.\n\n   ![The RESET button on Arduino Zero with an \"x2\" label graphic.](img/zero-reset-button-double.png)\n\n1. An on-board LED will fade in and out, indicating that the board is in bootloader mode.\n1. Select the correct port for your board from the _Tools > Port_ menu or the board selector, as the port may change when the bootloader runs.",
+      "source_url": "https://github.com/arduino/help-center-content/blob/2abb89d4ead23308d75d367a0a8e77b2b3284197/content/Software%20Support/Upload/If-your-sketch-doesnt-upload.md#L54-L67",
+      "source_revision": "2abb89d4ead23308d75d367a0a8e77b2b3284197",
+      "source_license": "CC-BY-SA-4.0",
+      "source_author": "Arduino and help-center-content contributors",
+      "source_path": "content/Software Support/Upload/If-your-sketch-doesnt-upload.md",
+      "source_sha256": "91da9cf0fa54a762d31d4506eb832db794e4bc7416283e1e1981fadb8d6b31a3",
+      "source_start_line": 54,
+      "source_end_line": 67,
+      "source_excerpt_sha256": "c677efb0612be2b804b7797e644371843c7f1cba9de93f1f5cd6796f41b63d02",
+      "scope_note": "Explicit exclusion in source: UNO R3, Mega and classic Nano use dedicated USB-to-serial chips and do not support this bootloader-mode procedure."
+    },
+    {
+      "id": "ARD08",
+      "equipment_id": "NATIVE-USB",
+      "equipment": "Arduino boards with native USB",
+      "component": "Windows serial enumeration",
+      "symptom": "COM port number changes",
+      "cause": "Windows enumerates modes and USB connections separately",
+      "check": "Check the current port in Arduino IDE; the source says changing COM numbers by mode or USB connection is not itself an upload problem.",
+      "aliases": "different port after reset bootloader com changed windows",
+      "concepts": [
+        {
+          "id": "port-selection",
+          "name": "Serial port selection"
+        }
+      ],
+      "section_id": "ARD08",
+      "section_title": "COM numbers depend on mode and physical port",
+      "manual": "Arduino Help Center / official troubleshooting documentation",
+      "evidence": "Windows enumerates a new different COM port for every serial number or VID/PID detected. Also, a new COM port will be enabled if the device is connected to a different physical USB port. Therefore, the same device on the same port can have different COM port numbers depending on the its functioning mode or the USB port it is connected to.\n\n![IDE with Port > \"COM10(ArduinoMKR ZERO)\" selected in Tools menu](img/COM_port_changes_0.png)\n\nOf course, the COM port number will be reflected on Arduino IDE but this is not a problem to upload sketches and the board will function as usual.",
+      "source_url": "https://github.com/arduino/help-center-content/blob/2abb89d4ead23308d75d367a0a8e77b2b3284197/content/Software%20Support/IDE%20Settings/COM-port-number-changes-when-connecting-board-on-different-ports-or-in-bootloader-mode.md#L12-L16",
+      "source_revision": "2abb89d4ead23308d75d367a0a8e77b2b3284197",
+      "source_license": "CC-BY-SA-4.0",
+      "source_author": "Arduino and help-center-content contributors",
+      "source_path": "content/Software Support/IDE Settings/COM-port-number-changes-when-connecting-board-on-different-ports-or-in-bootloader-mode.md",
+      "source_sha256": "f1a14cd73be56e5513d7fb199c9dde79753817cbf6a1406539c432a0edb35e3c",
+      "source_start_line": 12,
+      "source_end_line": 16,
+      "source_excerpt_sha256": "fb25508e59ef6d96362759e3678108e0af1fb84bdb714649e0724023b3fe4a9f",
+      "scope_note": "Windows behavior; this case explains enumeration and does not recommend forcing or reassigning COM numbers."
+    },
+    {
+      "id": "ARD09",
+      "equipment_id": "ALL",
+      "equipment": "Arduino boards (general IDE checks)",
+      "component": "Serial port access",
+      "symptom": "Sketch upload fails",
+      "cause": "Another program may be using the serial port",
+      "check": "Close other applications using the serial port and keep only one IDE and serial monitor instance active.",
+      "aliases": "upload failed busy port blocked serial monitor in use",
+      "concepts": [
+        {
+          "id": "port-contention",
+          "name": "Serial port contention"
+        },
+        {
+          "id": "port-selection",
+          "name": "Serial port selection"
+        }
+      ],
+      "section_id": "ARD09",
+      "section_title": "Check for busy or blocked ports",
+      "manual": "Arduino Help Center / official troubleshooting documentation",
+      "evidence": "### Check for busy or blocked ports {#busy-port}\n\nAfter each step, try uploading your sketch again.\n\n1. Ensure only one instance of the Arduino IDE and serial monitor is active, and close other applications that may be using the serial port.",
+      "source_url": "https://github.com/arduino/help-center-content/blob/2abb89d4ead23308d75d367a0a8e77b2b3284197/content/Software%20Support/Upload/If-your-sketch-doesnt-upload.md#L71-L75",
+      "source_revision": "2abb89d4ead23308d75d367a0a8e77b2b3284197",
+      "source_license": "CC-BY-SA-4.0",
+      "source_author": "Arduino and help-center-content contributors",
+      "source_path": "content/Software Support/Upload/If-your-sketch-doesnt-upload.md",
+      "source_sha256": "91da9cf0fa54a762d31d4506eb832db794e4bc7416283e1e1981fadb8d6b31a3",
+      "source_start_line": 71,
+      "source_end_line": 75,
+      "source_excerpt_sha256": "ebeae2b5a954983d8708c8dcd5ee94e5fa46b971d52fc03c072da4b810b20e89",
+      "scope_note": "A possible contention cause, not a diagnosis of every upload failure."
+    },
+    {
+      "id": "ARD10",
+      "equipment_id": "ALL",
+      "equipment": "Arduino boards (general IDE checks)",
+      "component": "IDE board selector",
+      "symptom": "Wrong board name selected",
+      "cause": "A previous manual board selection can be remembered",
+      "check": "Inspect the board selector; use its Reset arrow when present or select the correct board manually.",
+      "aliases": "incorrect identification wrong board detected remembered selection",
+      "concepts": [
+        {
+          "id": "board-configuration",
+          "name": "Board configuration"
+        }
+      ],
+      "section_id": "ARD10",
+      "section_title": "Reset manual board selection",
+      "manual": "Arduino Help Center / official troubleshooting documentation",
+      "evidence": "While Arduino IDE will detect and select most boards automatically, the default selection can be overridden with a manual selection. This selection will be remembered the next time you connect the board.\n\n<!-- The reset button will show up under these conditions:\n\n* Arduino IDE identified the port as a single specific board name:\n* The board the user selected is different from the board Arduino IDE identified the port as\n\n-->\n\nOpen the board selector and look for a **Reset** arrow icon to the right of the currently selected board and port. If the Reset symbol is present, click it to restore the default selection\n\n![Resetting the default board selection.](img/board-selector-reset.png)\n\nIf the Reset symbol is not present, click \"Select other board and port\" at the bottom of the list and [manually select the correct board](https://support.arduino.cc/hc/en-us/articles/4406856349970-Select-board-and-port-in-Arduino-IDE#other-board-and-port).",
+      "source_url": "https://github.com/arduino/help-center-content/blob/2abb89d4ead23308d75d367a0a8e77b2b3284197/content/Software%20Support/Upload/If-Arduino-IDE-detects-a-different-board-than-the-one-youve-connected.md#L19-L32",
+      "source_revision": "2abb89d4ead23308d75d367a0a8e77b2b3284197",
+      "source_license": "CC-BY-SA-4.0",
+      "source_author": "Arduino and help-center-content contributors",
+      "source_path": "content/Software Support/Upload/If-Arduino-IDE-detects-a-different-board-than-the-one-youve-connected.md",
+      "source_sha256": "dcc20acb77c0b4b70c6ebd2d682057f4e729beddf4f84efe217a575da84fe0be",
+      "source_start_line": 19,
+      "source_end_line": 32,
+      "source_excerpt_sha256": "ac565b4da3ffb452358c8028d3b9b4bc13400c29e86a65844cba0737856755d4",
+      "scope_note": "A remembered selection is separate from firmware-related identification errors."
+    },
+    {
+      "id": "ARD11",
+      "equipment_id": "NANO-ESP32",
+      "equipment": "Arduino Nano ESP32",
+      "component": "IDE pin numbering",
+      "symptom": "ESP32 library does not function correctly",
+      "cause": "Nano pin mapping differs from common ESP32 numbering",
+      "check": "Review Tools > Pin Numbering and select the numbering expected by the library; preserve the board-specific context.",
+      "aliases": "library incompatible gpio arduino pin numbering mapping wrong pins",
+      "concepts": [
+        {
+          "id": "board-configuration",
+          "name": "Board configuration"
+        }
+      ],
+      "section_id": "ARD11",
+      "section_title": "Select pin numbering",
+      "manual": "Arduino Help Center / official troubleshooting documentation",
+      "evidence": "By default, Nano ESP32 uses pin mapping consistent with the **Nano form factor**, and is generally compatible with projects made for other Nano boards. Since this pin mapping is different than the one used for common ESP32 boards, some libraries made for ESP32 boards may not function correctly. In this case, you may want to use the standard ESP32 pin numbering.\n\nYou can select pin numbering in **Tools > Pin Numbering** option:\n\n* **By Arduino pin (default):** Standard for Nano boards by Arduino.\n* **By GPIO number (legacy):** Standard for most ESP32 boards.",
+      "source_url": "https://github.com/arduino/help-center-content/blob/2abb89d4ead23308d75d367a0a8e77b2b3284197/content/Hardware%20Support/Nano%20Family/Select-pin-numbering-for-Nano-ESP32-in-Arduino-IDE.md#L6-L11",
+      "source_revision": "2abb89d4ead23308d75d367a0a8e77b2b3284197",
+      "source_license": "CC-BY-SA-4.0",
+      "source_author": "Arduino and help-center-content contributors",
+      "source_path": "content/Hardware Support/Nano Family/Select-pin-numbering-for-Nano-ESP32-in-Arduino-IDE.md",
+      "source_sha256": "daaacf6577ad1be2fa06dd67626a5eb9d0992f800b6672bbb58cd1994c10c8b9",
+      "source_start_line": 6,
+      "source_end_line": 11,
+      "source_excerpt_sha256": "774dfee3b01167c8ad3bf5532ec1c19418f4f48fc4801d454aa578630feb9362",
+      "scope_note": "Nano ESP32 only; this records configuration choices, not instructions to rewire powered hardware."
+    },
+    {
+      "id": "ARD12",
+      "equipment_id": "UNO-MEGA",
+      "equipment": "Arduino UNO Rev3 or earlier / Mega",
+      "component": "USB-to-serial firmware",
+      "symptom": "Board recognized as unknown or DFU device",
+      "cause": "USB-to-serial firmware may be missing or corrupted",
+      "check": "Match the reported device name and board family to this source, then consult its linked USB-to-serial firmware restoration instructions.",
+      "aliases": "unknown composite device atmega16u2 atmega8u2 dfu not detected",
+      "concepts": [
+        {
+          "id": "usb-bridge",
+          "name": "USB bridge firmware"
+        }
+      ],
+      "section_id": "ARD12",
+      "section_title": "UNO / Mega USB-to-serial recognition",
+      "manual": "Arduino Help Center / official troubleshooting documentation",
+      "evidence": "* If you're using an **UNO (Rev3 or earlier)** or **Mega** board, missing or corrupted USB-to-Serial firmware may cause your computer to recognize the board as one of the following:\n\n  * Unknown Device\n  * Composite Device\n  * ATmega16u2 DFU\n  * Atmega8U2 DFU\n\n  To solve the issue, [flash the USB-to-serial firmware](https://support.arduino.cc/hc/en-us/articles/4408887452434-Flash-the-USB-to-serial-firmware-for-UNO-Rev3-and-earlier-and-Mega-boards).",
+      "source_url": "https://github.com/arduino/help-center-content/blob/2abb89d4ead23308d75d367a0a8e77b2b3284197/content/Software%20Support/Upload/If-your-board-is-not-detected-by-Arduino-IDE.md#L95-L102",
+      "source_revision": "2abb89d4ead23308d75d367a0a8e77b2b3284197",
+      "source_license": "CC-BY-SA-4.0",
+      "source_author": "Arduino and help-center-content contributors",
+      "source_path": "content/Software Support/Upload/If-your-board-is-not-detected-by-Arduino-IDE.md",
+      "source_sha256": "477a7ebd0f42d051d43e701796a5d076962e6ee03b1c5ccd37bad384680cf5cc",
+      "source_start_line": 95,
+      "source_end_line": 102,
+      "source_excerpt_sha256": "f96747deaa606ca804b5f1ba06c6c184f31c028bb3dd4d59a71ea386e94d9bd8",
+      "scope_note": "UNO Rev3 or earlier and Mega; neither UNO R4 WiFi nor Nano ESP32 is included in this firmware procedure."
+    }
+  ]
+}

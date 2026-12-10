@@ -1,0 +1,19 @@
+[
+  {
+    "store": "arduino-official.rl",
+    "cases": 12,
+    "nodes": 88,
+    "edges": 119,
+    "exact_evidence": "passed",
+    "close_reopen": "passed"
+  },
+  {
+    "store": "manualgraph.rl",
+    "cases": 24,
+    "nodes": 157,
+    "edges": 222,
+    "exact_evidence": "passed",
+    "close_reopen": "passed"
+  }
+]
+

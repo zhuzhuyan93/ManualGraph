@@ -14,6 +14,6 @@ if (-not (Test-Path -LiteralPath $taskPython)) {
     if ($LASTEXITCODE -ne 0) { throw 'Could not install Relate. Check network access and requirements.txt.' }
 }
 $env:RELATE_TELEMETRY = '0'
-Write-Host 'Open http://127.0.0.1:8765 in your browser. Press Ctrl+C here to stop.'
+Write-Host 'Starting ManualGraph. Open the local URL printed below. Press Ctrl+C here to stop.'
 & $taskPython app.py @args
 exit $LASTEXITCODE

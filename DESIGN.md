@@ -27,4 +27,4 @@ Buttons use restrained 150 ms color changes. There is no entrance choreography. 
 
 ## Content rules
 
-Always expose the synthetic-data disclosure. Keep each cause, check, evidence excerpt and exact source section attached to its own case. Concept links are exploration, not inferred diagnosis. Show backend health as observed, including unavailable state. Do not invent search records, statuses, performance numbers or connections in the client.
+Always expose the active collection's provenance: official-source curated documentation, synthetic demonstration, or user-supplied unverified data. Keep each cause, check, evidence excerpt and exact source section attached to its own case. Concept links are exploration, not inferred diagnosis. Show backend health as observed, including unavailable state. Do not invent search records, statuses, performance numbers or connections in the client. Exact raw evidence remains available in the source view and downloaded brief even if the primary reading view formats safe Markdown.

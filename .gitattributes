@@ -1,0 +1,6 @@
+# Preserve upstream license/notice bytes, including their existing whitespace.
+licenses/relate-* -text -whitespace
+# Dataset fingerprints and upstream provenance hashes refer to exact bytes.
+manuals.json -text
+examples/arduino-official/*.json -text
+examples/arduino-official/sources/*.md -text

@@ -8,6 +8,7 @@ import queue
 import re
 import threading
 import time
+from knowledge_pack import canonical, collection_info, parse_pack, validate_pack, PROVENANCE_FIELDS, MAX_BYTES
 
 # Also applied by the launch scripts; no network service is needed at runtime.
 os.environ['RELATE_TELEMETRY'] = '0'
@@ -40,7 +41,7 @@ WHERE ($equipment = '' OR e.code = $equipment)
 RETURN r.case_id AS id, e.code AS equipment_id, e.name AS equipment,
        p.name AS component, s.name AS symptom, c.name AS cause,
        k.name AS check, x.section_id AS section_id, x.name AS section_title,
-       m.name AS manual, x.text AS evidence, r.aliases AS aliases
+       m.name AS manual, x.text AS evidence, r.aliases AS aliases, r.provenance AS provenance
 ORDER BY r.case_id
 """
 
@@ -52,9 +53,19 @@ RETURN r.case_id AS case_id, c.code AS id, c.name AS name
 
 class GraphStore:
     """All connect/execute/close calls run on exactly one owner thread."""
-    def __init__(self, path=':memory:', data_path=None):
+    def __init__(self, path=':memory:', data_path=None, *, data=None):
         self.path = str(path)
         self.data_path = Path(data_path or DATA)
+        if data is not None and data_path is not None:
+            raise ValueError('Use data or data_path, not both.')
+        # Validate before opening any durable file or starting an owner thread.
+        if data is None:
+            with self.data_path.open('rb') as source:
+                self._raw = source.read(MAX_BYTES + 1)
+        else:
+            self._raw = canonical(validate_pack(data))
+        self._data = parse_pack(self._raw)
+        self.collection = collection_info(self._data)
         self._jobs = queue.Queue()
         self._lock = threading.Lock()
         self._closed = False
@@ -113,13 +124,8 @@ class GraphStore:
     def __exit__(self, *_): self.close()
 
     def _seed(self, conn):
-        raw = self.data_path.read_bytes()
-        data = json.loads(raw)
-        if data.get('schema_version') != 2 or data.get('synthetic') is not True:
-            raise ValueError('Expected version 2 synthetic dataset')
+        raw, data = self._raw, self._data
         cases = data['cases']
-        if not cases or len({r['id'] for r in cases}) != len(cases):
-            raise ValueError('Invalid dataset: duplicate or missing cases')
         digest = hashlib.sha256(raw).hexdigest()
         existing = list(conn.execute('MATCH (n:Dataset) RETURN n.fingerprint AS fingerprint'))
         if existing:
@@ -138,7 +144,8 @@ class GraphStore:
             e = node('Equipment', 'equipment:'+eid, r['equipment'], code=eid)
             m = node('Manual', 'manual:'+eid, r['manual'])
             p = node('Component', 'component:'+eid+':'+r['component'].lower(), r['component'])
-            case = node('Case', 'case:'+sid, sid+' · '+r['symptom'], case_id=sid, aliases=r['aliases'])
+            case = node('Case', 'case:'+sid, sid+' · '+r['symptom'], case_id=sid, aliases=r['aliases'],
+                        provenance=json.dumps({k:r[k] for k in PROVENANCE_FIELDS if k in r}, ensure_ascii=False))
             s = node('Symptom', 'symptom:'+r['symptom'].lower(), r['symptom'])
             c = node('Cause', 'cause:'+sid, r['cause'])
             k = node('Check', 'check:'+sid, r['check'])
@@ -171,7 +178,7 @@ class GraphStore:
                 counts[field] = conn.execute(f'MATCH (n:{label}) RETURN count(n) AS n').single()['n']
             counts['node_count'] = conn.execute('MATCH (n) WHERE n.key IS NOT NULL RETURN count(n) AS n').single()['n']
             counts['edge_count'] = conn.execute('MATCH ()-[r]->() RETURN count(r) AS n').single()['n']
-            return dict(status='ok', engine='Relate', version=relate.__version__, **counts)
+            return dict(status='ok', engine='Relate', version=relate.__version__, collection=dict(self.collection), **counts)
         return self._submit(read)
 
     def equipment(self):
@@ -184,6 +191,7 @@ class GraphStore:
         for r in conn.execute(CONCEPT_QUERY):
             concepts.setdefault(r['case_id'], []).append({'id':r['id'],'name':r['name']})
         for r in rows:
+            r.update(json.loads(r.pop('provenance', None) or '{}'))
             r['concepts'] = concepts.get(r['id'], [])
         return rows
 
@@ -213,17 +221,20 @@ class GraphStore:
                        for row in self._paths(conn) if row['id'] in related_ids and row['id'] not in direct_ids] if related_ids else []
             for row in direct+related:
                 row.pop('aliases',None)
-            return {'query':query, 'results':direct, 'related':related, 'engine':'Relate',
+            return {'query':query, 'results':direct, 'related':related, 'engine':'Relate', 'version':relate.__version__,
+                    'collection':dict(self.collection),
                     'elapsed_ms':round((time.perf_counter()-started)*1000,2)}
         return self._submit(read)
 
     def section(self, section_id):
         def read(conn):
-            rows = list(conn.execute('''MATCH (e:Equipment)-[:DOCUMENTED_BY]->(m:Manual)-[:HAS_SECTION]->(s:Section)
+            rows = list(conn.execute('''MATCH (e:Equipment)-[:DOCUMENTED_BY]->(m:Manual)-[:HAS_SECTION]->(s:Section)-[:SUPPORTS]->(r:Case)
               WHERE s.section_id = $id
-              RETURN s.section_id AS id, s.name AS title, s.text AS text, m.name AS manual, e.name AS equipment''', {'id':section_id}))
+              RETURN s.section_id AS id, s.name AS title, s.text AS text, m.name AS manual, e.name AS equipment, r.provenance AS provenance''', {'id':section_id}))
             if not rows: raise KeyError('Source section not found')
-            return dict(rows[0], synthetic=True)
+            row = dict(rows[0])
+            row.update(json.loads(row.pop('provenance', None) or '{}'))
+            return dict(row, synthetic=self.collection['synthetic'])
         return self._submit(read)
 
     def graph(self, case_id=''):

@@ -1,65 +1,45 @@
-# Executed verification — ManualGraph 0.2
+# Executed verification — ManualGraph 0.3
 
-Date: **10 December 2026 (Asia/Shanghai)**. Rebuilt and tested on this Windows x86-64 desktop with Python 3.12.12 and **native relate-db 1.6.0**. No JSON fallback mode is present.
+Verified **2026-12-11T06:31:36.564564+08:00** (Asia/Shanghai) on Windows x86-64, Python **3.12.12**, native `relate-db` **1.6.0** and `@relate/relate-wasm` **1.6.0**. Implementation commit: `d16ca918f54e3f4f1ae3cdb4cdd76a4afbba938b`. [Machine-readable results](v03/verification.json).
 
-| Check | Executed result |
-| --- | --- |
-| Native / HTTP / metrics unittest suite | **25 passed, 0 failed, 0 skipped** |
-| Chromium 159.0.8154.6 browser suite | **15 checks passed** |
-| Microsoft Edge 158.0.4370.61 browser suite | **15 checks passed** |
-| JavaScript syntax | `node --check static/app.js` passed |
-| Python compilation | `compileall` passed for app, store and evaluation |
-| Windows launcher | Existing local .venv branch started successfully; health endpoint returned Relate 1.6.0 |
-| Runtime graph | 6 equipment, 24 cases, 157 application nodes, 222 edges |
-
-The node count excludes the internal Dataset metadata node. All searches and graph outputs used the embedded native engine. Native tests were not skipped. Logs are `unit-tests.log`, `browser-chromium.log`, `browser-edge.log` and their JSON reports.
-
-## Behaviors verified
-
-- Native parameterized Cypher, transaction rollback and persistent close/reopen without duplicated nodes or edges.
-- Queries reflect a native graph change made after startup.
-- Concurrent callers and concurrent HTTP requests respect connection thread ownership.
-- Equipment filtering, aliases, unknown queries and injection-like input.
-- Exact source text and per-case causes/checks; shared concepts expand to separate equipment without mixing evidence.
-- Graph consistency, selected Concept neighborhoods and the full native graph.
-- Missing sources, unknown routes, oversized query rejection, private-path rejection and Host restriction.
-- Bounded shutdown with an idle browser preconnection.
-- Browser search, filter, selected case, source disclosure, graph zoom/reset/keyboard pan, focus inspection, related-case navigation, and full-graph view.
-- Desktop 1440px and mobile 390px; no horizontal overflow and mobile case-to-detail navigation.
-- Empty results remove stale selections; injected HTML-like queries render as text.
-- Deliberately failed search and graph requests show errors and recover through retry.
-- Held-response regressions cover rapid source collapse/reopen, submitting a new query while filtering is pending, and removing stale keyboard graph nodes during loading/failure.
-
-Each browser test intentionally returns two HTTP 503 responses. The resulting two console resource errors are expected and recorded, not hidden. There were **no JavaScript page errors**, no unexpected console errors and **no non-loopback network requests** during the checked flows.
-
-## Offline check scope
-
-Core graph creation/search/evidence access passed while Python socket connection and DNS calls were denied. Browser requests outside loopback were blocked and recorded; none occurred. Relate's native Python client is documented not to initiate network traffic. This is not a firewall-based or packet-capture proof of all possible native behavior. Installation of Python, Relate and optional test browsers requires internet or predownloaded packages. Runtime needs no API key, CDN or cloud model.
-
-## Reproducible synthetic evaluation
-
-Results from `evaluation.json`:
-
-| Metric (14 positive queries) | Field-only lexical baseline | Same matcher plus authored aliases |
+| Check | Executed result | Evidence |
 | --- | --- | --- |
-| Macro precision | 0.3571 | 1.0000 |
-| Macro recall | 0.3571 | 1.0000 |
-| Mean reciprocal rank | 0.3571 | 1.0000 |
-| Correct empty results (2 negative queries) | 2 / 2 | 2 / 2 |
+| Native / HTTP / collection unit tests | 38 passed | [Log](v03/native-unit.log) |
+| Distributed native stores | Passed | [Log](v03/distributed-stores.log) |
+| Self-contained static build | Passed | [Log](v03/static-build.log) |
+| Native UI — Chromium | 15 passed (159.0.8154.6) | [Log](v03/native-chromium.log) |
+| Native UI — Edge | 15 passed (158.0.4370.61) | [Log](v03/native-edge.log) |
+| Native / WASM parity — Chromium | 8 passed | [Log](v03/parity-chromium.log) |
+| Native / WASM parity — Edge | 8 passed | [Log](v03/parity-edge.log) |
+| Collection and provenance flows — Chromium | 13 passed | [Log](v03/collections-chromium.log) |
+| Collection and provenance flows — Edge | 13 passed | [Log](v03/collections-edge.log) |
 
-For the separately labeled S01 airflow-concept task, same-symptom retrieval finds 3 of 6 related cases; native Concept traversal finds all 6. Query IDs, expected IDs, returned IDs and actual timings are included in the JSON.
+JavaScript syntax checks passed for all 11 application modules. Browser tests use actual engines and requests. The native UI suite intentionally exercises HTTP 503 failures; those resource errors are expected. Its checked flows reported no JavaScript page errors, unexpected console errors or external network requests.
 
-These author-designed examples deliberately exercise included aliases and curated relations. They are **not held out**, are too small for general performance conclusions, and make no claim about real-manual accuracy. Alias gains should not be attributed to graph inference. No recommendation is transferred between devices.
+## Provenance and collection reliability
 
-## Defects found and fixed
+- Eight official Arduino Markdown snapshots match their upstream Git blob hashes and SHA-256 manifest. Twelve case excerpts match their exact source line ranges and UTF-8 hashes. Pack generation is reproducible from the bundled snapshots.
+- The official graph contains 12 cases, 6 equipment scopes, 88 application nodes and 119 relationships. The synthetic graph contains 24 cases, 6 fictional devices, 157 application nodes and 222 relationships. Counts exclude the internal Dataset marker.
+- Both distributed native `.rl` stores were opened from copies, checked against their matching evidence, closed and reopened. CI also checks these delivered files on Linux.
+- Invalid JSON, duplicate IDs, conflicting metadata, over-limit inputs, tampered excerpts and unsafe text do not replace the active collection. Both validators share explicit URL and whitespace rules.
+- Real native tabs test collection changes, including reused case IDs. Fingerprint-guarded reads recover instead of retrieving another collection's source or graph. Briefs retain the selected record's captured collection attribution.
+- Maximum supported packs exercise 4,000-node collection graphs and 3,901-node dense case graphs. Views render at most 160 genuine nodes, disclose shown/total nodes and edges, and retain working controls. Search and API graph responses remain complete. This is a bounded behavior check, not a large-corpus performance benchmark.
 
-1. Browser preconnections could block shutdown indefinitely. An initially failing regression now passes with bounded accepted-socket timeout.
-2. A disabled submit button suppressed rapid replacement searches. Submissions now remain available while the latest request owns the busy state.
-3. A superseded source request could display a false timeout after reopening. Independent source-generation guards protect response/error/finally updates.
-4. Old graph nodes remained focusable behind loading/error overlays. Graph state and DOM now clear before replacement loads.
+## Browser and interaction scope
 
-Reviewers rechecked the shutdown and UI fixes. No blocking findings remained in the reviewed scope.
+Parity checks compare actual native/WASM health, search, graph and source responses, including live mutations, missing evidence, injection-shaped text, worker failures, cancellation and deadlines. Browser queries work offline after the page's assets load; offline reload is not promised.
 
-## Limits
+UI checks cover search/filter, separate related cases, source disclosure, graph pan/zoom/reset/keyboard inspection, empty/error/retry states, delayed responses, collection imports, exact exported evidence and 390 px layout. Ready-state official-source desktop/mobile captures are included in this report folder. The primary reading view may format safe Markdown; source text and downloaded evidence retain the exact raw excerpt.
 
-No real manuals, PDF parser, semantic model, large-corpus/load test, real hardware diagnosis, cross-platform run or public deployment was verified. A demo script is supplied; a two-minute video has not been recorded. First-install branches of the Windows launcher were not tested on a clean machine; explicit uv setup and the existing-environment launch were tested here.
+The official Windows launcher was also tested from an isolated checkout with **no existing `.venv`**. It created an environment, installed pinned Relate and opened the official 12-case graph on a supplied port. Existing `uv` and a locally available Python 3.12 runtime were used; this was not a clean operating-system installation test.
+
+## Inspectable store checksums
+
+- `arduino-official.rl`: `1c1190abe0555b60787358ac7da74ad5c260a4d6516a5360488ccd7c3d2f1e23`
+- `manualgraph.rl`: `e55266754fa82cf57815436c4b9d8745646d05155df5556ad425152d26d819d1`
+
+## Evaluation and limits
+
+The original [synthetic retrieval evaluation](evaluation.json) remains an author-designed demonstration, not a held-out benchmark or an estimate of real-manual accuracy. Its alias gains should not be attributed to graph inference. Concept traversal discovers separate cases; it does not transfer their recommendations.
+
+No real hardware diagnosis, observed repair outcome or independent user study has been performed. The real data are curated official documentation. PDF extraction, semantic search and automatic case generation are outside the implemented scope. Component/symptom labels merge case-insensitively; exact evidence remains unchanged. The native HTTP service is loopback-only, not an authenticated shared deployment.

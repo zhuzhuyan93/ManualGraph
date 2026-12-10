@@ -1,0 +1,58 @@
+{
+  "repository": "https://github.com/arduino/help-center-content",
+  "revision": "2abb89d4ead23308d75d367a0a8e77b2b3284197",
+  "license": "CC-BY-SA-4.0",
+  "retrieved_at": "2026-12-10",
+  "files": [
+    {
+      "snapshot": "01-If-your-board-is-not-detected-by-Arduino-IDE.md",
+      "upstream_path": "content/Software Support/Upload/If-your-board-is-not-detected-by-Arduino-IDE.md",
+      "sha256": "477a7ebd0f42d051d43e701796a5d076962e6ee03b1c5ccd37bad384680cf5cc",
+      "git_blob_sha": "c17561321e3c6a32220f9ee413efbc139f2e3fc2"
+    },
+    {
+      "snapshot": "02-Select-the-right-processor-for-Arduino-Nano.md",
+      "upstream_path": "content/Hardware Support/Nano Family/Select-the-right-processor-for-Arduino-Nano.md",
+      "sha256": "1c34206d8877f2354b6a57a97e7500c62ecd114c8ebfb1288eb38edd01510b3b",
+      "git_blob_sha": "9778b4819377bb16751b8a87400fe12771a9269d"
+    },
+    {
+      "snapshot": "03-Classic-Nano-is-detected-as-unknown-FT232R-USB-UART-Windows.md",
+      "upstream_path": "content/Hardware Support/Nano Family/Classic-Nano-is-detected-as-unknown-FT232R-USB-UART-Windows.md",
+      "sha256": "880a3f939b3f1ab0b96fca7fd9f33e19b7c34ef3c214ca847ca072438b45e397",
+      "git_blob_sha": "ab9a185e0f288766aae29f5f184bb8b18ef5bc13"
+    },
+    {
+      "snapshot": "04-COM-port-number-changes-when-connecting-board-on-different-ports-or-in-bootloader-mode.md",
+      "upstream_path": "content/Software Support/IDE Settings/COM-port-number-changes-when-connecting-board-on-different-ports-or-in-bootloader-mode.md",
+      "sha256": "f1a14cd73be56e5513d7fb199c9dde79753817cbf6a1406539c432a0edb35e3c",
+      "git_blob_sha": "3abcd796705e66be6b6a6a045ac76c5e6602150a"
+    },
+    {
+      "snapshot": "05-If-Arduino-IDE-detects-a-different-board-than-the-one-youve-connected.md",
+      "upstream_path": "content/Software Support/Upload/If-Arduino-IDE-detects-a-different-board-than-the-one-youve-connected.md",
+      "sha256": "dcc20acb77c0b4b70c6ebd2d682057f4e729beddf4f84efe217a575da84fe0be",
+      "git_blob_sha": "ba597dde88f2c81c6983e47d7d3da63c5f54e208"
+    },
+    {
+      "snapshot": "06-Failed-uploading-no-upload-port-provided.md",
+      "upstream_path": "content/Software Support/Upload/Failed-uploading-no-upload-port-provided.md",
+      "sha256": "a68a28ad4c50df5c5f3f63886073c9f0f76f7bee0590c9e5ec6c2333196a0d74",
+      "git_blob_sha": "40e6814f693e856a99db81e1e21525ce90d1da6e"
+    },
+    {
+      "snapshot": "07-Select-pin-numbering-for-Nano-ESP32-in-Arduino-IDE.md",
+      "upstream_path": "content/Hardware Support/Nano Family/Select-pin-numbering-for-Nano-ESP32-in-Arduino-IDE.md",
+      "sha256": "daaacf6577ad1be2fa06dd67626a5eb9d0992f800b6672bbb58cd1994c10c8b9",
+      "git_blob_sha": "fe756a1cbe188baa40f58d92066138939afaeb9d"
+    },
+    {
+      "snapshot": "08-If-your-sketch-doesnt-upload.md",
+      "upstream_path": "content/Software Support/Upload/If-your-sketch-doesnt-upload.md",
+      "sha256": "91da9cf0fa54a762d31d4506eb832db794e4bc7416283e1e1981fadb8d6b31a3",
+      "git_blob_sha": "44a347bbd55a9f6fcef2005c4a6ef41824eaa342"
+    }
+  ],
+  "case_count": 12,
+  "equipment_scope_count": 6
+}

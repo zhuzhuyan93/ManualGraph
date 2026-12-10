@@ -26,11 +26,22 @@
   <main>
     <section class="search-region" aria-labelledby="page-title">
       <div class="search-heading"><div><h1 id="page-title">From symptom to source.</h1><p>Explore a manual-backed check and the concepts connecting it.</p></div><p class="dataset-summary" id="dataset-summary">Loading local collection</p></div>
+      <details id="collection-panel" class="collection-panel">
+        <summary>Collection <span id="collection-name">Loading…</span></summary>
+        <div class="collection-body">
+          <p id="collection-disclosure"></p><p id="collection-description"></p>
+          <div class="collection-actions"><button id="load-arduino" class="secondary-button" type="button">Load official Arduino collection</button><button id="load-synthetic" class="secondary-button" type="button">Load synthetic demo</button></div>
+          <div class="collection-file-row"><label for="collection-file">Import local JSON <span>(up to 1 MiB, 100 cases)</span></label><input id="collection-file" type="file" accept=".json,application/json"><a id="template-download" download="manualgraph-template.json">Download JSON template</a></div>
+          <p id="collection-lifetime" class="pane-description"></p>
+          <p id="collection-attribution" class="collection-attribution"></p><p id="collection-license" class="pane-description"></p>
+          <p id="collection-status" role="status" aria-live="polite"></p><p id="collection-error" class="inline-error" role="alert" hidden></p>
+        </div>
+      </details>
       <form id="search-form" role="search">
-        <div class="search-field"><label for="search-input">Describe a symptom</label><div class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search-input" name="q" type="search" value="weak airflow" placeholder="Try weak airflow" autocomplete="off" maxlength="200" required><button id="search-button" class="primary-button" type="submit">Search<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button></div></div>
+        <div class="search-field"><label for="search-input">Search symptom keywords</label><div class="input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="search-input" name="q" type="search" value="weak airflow" placeholder="Try weak airflow" autocomplete="off" maxlength="200" required><button id="search-button" class="primary-button" type="submit">Search<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button></div></div>
         <div class="equipment-field"><label for="equipment-filter">Equipment</label><select id="equipment-filter" name="equipment" disabled><option value="">All equipment</option></select></div>
       </form>
-      <div class="search-foot"><p>Try <button class="text-button example-query" data-query="weak airflow" type="button">weak airflow</button>, <button class="text-button example-query" data-query="poor pickup" type="button">poor pickup</button> or <button class="text-button example-query" data-query="not charging" type="button">not charging</button></p><p id="equipment-error" class="inline-error" hidden></p><span class="synthetic-label">Synthetic demonstration data</span></div>
+      <div class="search-foot"><p id="example-queries">Try <button class="text-button example-query" data-query="weak airflow" type="button">weak airflow</button>, <button class="text-button example-query" data-query="poor pickup" type="button">poor pickup</button> or <button class="text-button example-query" data-query="not charging" type="button">not charging</button></p><p id="equipment-error" class="inline-error" hidden></p><span id="active-disclosure" class="synthetic-label">Loading collection disclosure</span></div>
     </section>
 
     <div class="workspace" id="workspace">
@@ -38,7 +49,7 @@
         <div class="pane-heading"><h2 id="results-title">Matches <span id="result-count" class="count"></span></h2><span id="search-time" class="timing"></span></div>
         <p id="search-summary" class="pane-description" role="status" aria-live="polite">Searching the local graph…</p>
         <div id="results" class="result-list" aria-busy="true"></div>
-        <section id="related-section" class="related-section" hidden aria-labelledby="related-title"><h3 id="related-title">Connected through concepts</h3><p>Shared concepts for exploration. These are separate cases, not additional diagnoses.</p><div id="related-results" class="result-list"></div></section>
+        <section id="related-section" class="related-section" hidden aria-labelledby="related-title"><h3 id="related-title">Connected through concepts</h3><p>Connected to these search matches. These are separate cases, not additional diagnoses.</p><div id="related-results" class="result-list"></div></section>
       </aside>
 
       <section class="detail-pane" aria-labelledby="detail-title">
@@ -56,10 +67,10 @@
         </div>
         <div class="graph-legend" aria-label="Node types"><span><i class="legend-dot case"></i>Case</span><span><i class="legend-dot concept"></i>Concept</span><span><i class="legend-dot source"></i>Source</span><span><i class="legend-dot other"></i>Detail</span></div>
         <div id="node-inspector" class="node-inspector" aria-live="polite"><p>Select a node to inspect its connections.</p></div>
-        <p id="graph-help" class="graph-help">Drag to pan · Scroll to zoom · Tab + Enter to inspect</p>
+        <p id="graph-help" class="graph-help">Drag to pan · Scroll to zoom · Tab + Enter to inspect<br>Select any node for its full label and connections.</p>
       </section>
     </div>
   </main>
-  <footer class="app-footer"><p>Built for exploration. Every check stays attached to its own source.</p><p>Fictional equipment and synthetic manuals · Not service instructions</p></footer>
+  <footer class="app-footer"><p>Built for exploration. Every check stays attached to its own source.</p><p id="footer-disclosure">Loading collection disclosure</p></footer>
 </body>
 </html>

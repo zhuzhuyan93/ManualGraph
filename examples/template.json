@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "synthetic": true,
+  "name": "My demonstration collection",
+  "description": "Replace this fictional example with your own documented cases.",
+  "attribution": "Example author; replace with your own attribution.",
+  "example_query": "indicator blinking",
+  "cases": [
+    {
+      "id": "CASE01",
+      "equipment_id": "DEVICE01",
+      "equipment": "Fictional example device",
+      "component": "Status indicator",
+      "symptom": "Indicator blinking",
+      "cause": "Example demonstration state",
+      "check": "Read the example status legend.",
+      "aliases": "flashing light",
+      "concepts": [{"id": "status", "name": "Status indicator"}],
+      "section_id": "CASE01",
+      "section_title": "Example status legend",
+      "manual": "Fictional example manual",
+      "evidence": "This is a fictional example. A blinking indicator marks the example demonstration state. Read the example status legend.",
+      "scope_note": "Fictional demonstration only."
+    }
+  ]
+}

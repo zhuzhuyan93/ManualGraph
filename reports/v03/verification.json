@@ -1,0 +1,75 @@
+{
+  "verified_at": "2026-12-11T06:31:36.564564+08:00",
+  "source_commit": "d16ca918f54e3f4f1ae3cdb4cdd76a4afbba938b",
+  "python": "3.12.12",
+  "platform": "Windows x86-64",
+  "checks": [
+    {
+      "name": "native-unit",
+      "exit_code": 0,
+      "seconds": 6.67,
+      "tests": 38
+    },
+    {
+      "name": "distributed-stores",
+      "exit_code": 0,
+      "seconds": 0.28
+    },
+    {
+      "name": "static-build",
+      "exit_code": 0,
+      "seconds": 0.66
+    },
+    {
+      "name": "native-chromium",
+      "exit_code": 0,
+      "seconds": 4.41,
+      "check_groups": 15,
+      "browser": "159.0.8154.6"
+    },
+    {
+      "name": "native-edge",
+      "exit_code": 0,
+      "seconds": 5.31,
+      "check_groups": 15,
+      "browser": "158.0.4370.61"
+    },
+    {
+      "name": "parity-chromium",
+      "exit_code": 0,
+      "seconds": 3.31,
+      "check_groups": 8
+    },
+    {
+      "name": "parity-edge",
+      "exit_code": 0,
+      "seconds": 3.84,
+      "check_groups": 8
+    },
+    {
+      "name": "collections-chromium",
+      "exit_code": 0,
+      "seconds": 35.83,
+      "check_groups": 13
+    },
+    {
+      "name": "collections-edge",
+      "exit_code": 0,
+      "seconds": 41.59,
+      "check_groups": 13
+    }
+  ],
+  "javascript_syntax_passed": [
+    "app.js",
+    "brief.js",
+    "browser-client.js",
+    "browser-entry.js",
+    "browser-graph.js",
+    "browser-worker.js",
+    "collection-ui.js",
+    "evidence.js",
+    "graph-labels.js",
+    "graph-view.js",
+    "knowledge-pack.js"
+  ]
+}

@@ -1,0 +1,40 @@
+"""Explicit acceptance fixtures shared by native and real-browser validation tests."""
+
+URL_CASES = [
+    ('https://1.2.3.999/path', False),
+    ('https://0.0.0.0/path', True),
+    ('https://255.255.255.255:65535/path?q=1#part', True),
+    ('https://256.1.2.3/path', False),
+    ('https://01.2.3.4/path', False),
+    ('https://127.1/path', False),
+    ('https://2130706433/path', False),
+    ('https://0x7f000001/path', False),
+    ('https://example.123/path', False),
+    ('https://[::1]/path', False),
+    ('https://Example.COM:1/path', True),
+    ('https://localhost/path', True),
+    ('https://1-device.example/path', True),
+    ('https://example.com:0/path', False),
+    ('https://example.com:65536/path', False),
+    ('https://example.com./path', False),
+    ('https://example..com/path', False),
+    ('https://-example.com/path', False),
+    ('https://example-.com/path', False),
+    ('https://'+'a'*63+'.example/path', True),
+    ('https://'+'a'*64+'.example/path', False),
+    ('https://'+'.'.join(['a'*63]*3+['a'*61])+'/path', True),
+    ('https://'+'.'.join(['a'*63]*3+['a'*62])+'/path', False),
+    ('https://example.com/\ufeffpath', False),
+    ('https://example.com/\u00a0path', False),
+    ('https://example.com/\\path', False),
+]
+
+TEXT_CASES = [
+    ('\ufeff', False),
+    ('\t \u00a0\u1680\u2000\u2028\u2029\u202f\u205f\u3000\ufeff\r\n', False),
+    ('\ufeffVisible title\ufeff', True),
+    ('\u00a0Visible title\u3000', True),
+    ('Title\x85', False),
+    ('Title\x1c', False),
+    ('Title\u202e', False),
+]

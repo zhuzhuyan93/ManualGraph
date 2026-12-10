@@ -1,0 +1,32 @@
+PASS Equivalent Python/JavaScript bounded schema validation
+PASS Explicit HTTPS hostname and Unicode whitespace boundaries match
+PASS Real official collection native/WASM parity and failed import preservation
+PASS Excerpt tampering rejected; worker imports and reads remain serialized
+PASS Real native two-tab swaps keep record, source and brief provenance together
+PASS browser safe inline Markdown, inert unsafe markup, exact raw source and brief
+PASS browser stale response invalidation and 390px layout
+PASS browser mobile source-before-related DOM order, resize and readable nonoverlapping graph labels
+PASS native safe inline Markdown, inert unsafe markup, exact raw source and brief
+PASS native stale response invalidation and 390px layout
+PASS native mobile source-before-related DOM order, resize and readable nonoverlapping graph labels
+PASS browser maximum pack full and dense case graphs have bounded interactive views
+PASS native maximum pack full and dense case graphs have bounded interactive views
+{
+  "channel": "chromium",
+  "checks": [
+    "Equivalent Python/JavaScript bounded schema validation",
+    "Explicit HTTPS hostname and Unicode whitespace boundaries match",
+    "Real official collection native/WASM parity and failed import preservation",
+    "Excerpt tampering rejected; worker imports and reads remain serialized",
+    "Real native two-tab swaps keep record, source and brief provenance together",
+    "browser safe inline Markdown, inert unsafe markup, exact raw source and brief",
+    "browser stale response invalidation and 390px layout",
+    "browser mobile source-before-related DOM order, resize and readable nonoverlapping graph labels",
+    "native safe inline Markdown, inert unsafe markup, exact raw source and brief",
+    "native stale response invalidation and 390px layout",
+    "native mobile source-before-related DOM order, resize and readable nonoverlapping graph labels",
+    "browser maximum pack full and dense case graphs have bounded interactive views",
+    "native maximum pack full and dense case graphs have bounded interactive views"
+  ]
+}
+
